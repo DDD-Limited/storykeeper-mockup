@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mem — the story of your life, told back to you</title>
+<meta name="description" content="Mem is a voice-first personal archive. You talk; it asks, listens, and writes your life into stories you can keep.">
+<style>
+  :root{
+    --paper:#F6F1E7; --paper2:#EFE8DA; --card:#FFFDF8; --ink:#1A1714; --ink2:#4A443D; --ink3:#8A8377;
+    --deep:#22352D; --green:#2F4A3F; --brass:#A8641F; --brassSoft:#F6E9D8; --line:rgba(26,23,20,.12);
+    --moss:#E2EBE4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--brass)}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Georgia,serif;font-size:22px;letter-spacing:.02em}
+  .mark i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--green)}
+  nav{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--ink2)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .cta{display:inline-block;background:var(--ink);color:#FFF9EE;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;text-decoration:none}
+  .cta:hover{background:var(--green)}
+  .cta.ghost{background:transparent;color:var(--ink);border:1px solid rgba(26,23,20,.25)}
+  .cta.ghost:hover{background:var(--paper2);color:var(--ink)}
+
+  /* hero */
+  .hero{background:var(--deep);color:#F3ECDC;padding:96px 0 84px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(closest-side,rgba(168,100,31,.22),transparent);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero .kicker{color:#D9B27A}
+  .hero h1{font-size:clamp(42px,7.4vw,88px);line-height:1.02;max-width:16ch;margin:18px 0 22px;color:#FBF6EA}
+  .hero h1 em{font-style:italic;color:#E4C48E}
+  .hero p{font-size:clamp(17px,2.2vw,21px);line-height:1.55;max-width:56ch;color:#CFD8CF;margin:0 0 34px}
+  .hero .row{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .cta{background:#F3ECDC;color:#1A1714}
+  .hero .cta:hover{background:#fff}
+  .hero .cta.ghost{background:transparent;color:#F3ECDC;border-color:rgba(243,236,220,.35)}
+  .hero small{display:block;margin-top:22px;color:#94A79C;font-size:13px}
+
+  /* story sample */
+  .story{padding:84px 0 40px}
+  .story .head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+  .story h2{font-size:clamp(28px,4vw,40px);max-width:22ch}
+  .leftcol{max-width:420px}
+  .leftcol p{color:var(--ink2);margin:14px 0 0}
+  .split{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+  @media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
+
+  .phone{background:var(--card);border-radius:28px;padding:26px 24px 30px;box-shadow:0 30px 70px -30px rgba(40,28,15,.45),0 2px 0 rgba(255,255,255,.6) inset;border:1px solid var(--line)}
+  .phone .kind{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+  .phone h3{font-size:30px;line-height:1.15;margin:8px 0 6px}
+  .phone .meta{font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .chips{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+  .chip{background:var(--paper);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--green)}
+  .phone .sum{font-family:Georgia,serif;font-size:18px;line-height:1.5;margin:18px 0 0}
+  .phone h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:24px 0 8px;font-family:inherit}
+  .phone .said{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.45}
+  .phone .said span{display:block;margin-bottom:8px}
+  .phone .body{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+  .phone ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
+  .phone ul li{margin:2px 0}
+  .phone .note{margin-top:22px;font-size:12px;color:var(--ink3)}
+
+  /* steps */
+  .steps{padding:70px 0 30px}
+  .steps h2{font-size:clamp(28px,4vw,40px);max-width:24ch;margin-bottom:36px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  @media(max-width:860px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+  .step{border-top:2px solid var(--ink);padding-top:16px}
+  .step .n{font-family:Georgia,serif;font-size:13px;color:var(--brass);letter-spacing:.08em}
+  .step h3{font-size:21px;margin:8px 0 8px}
+  .step p{color:var(--ink2);font-size:15px;margin:0}
+
+  /* principles */
+  .principles{background:var(--paper2);margin-top:60px;padding:80px 0}
+  .principles h2{font-size:clamp(28px,4vw,40px);max-width:22ch}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:38px}
+  @media(max-width:860px){.cols3{grid-template-columns:1fr}}
+  .principles h3{font-size:22px;margin-bottom:10px}
+  .principles p{color:var(--ink2);margin:0;font-size:15.5px}
+  .principles .rule{width:34px;height:2px;background:var(--brass);margin-bottom:18px}
+
+  /* privacy band */
+  .privacy{background:var(--deep);color:#E9E2D0;padding:76px 0}
+  .privacy h2{font-size:clamp(28px,4vw,40px);color:#FBF6EA;max-width:20ch}
+  .privacy p{color:#BCCBC0;max-width:62ch;font-size:16.5px}
+  .privacy a{color:#E4C48E}
+  .privacy .btn{margin-top:14px;display:inline-block;border:1px solid rgba(243,236,220,.35);border-radius:999px;padding:11px 20px;text-decoration:none;color:#F3ECDC;font-size:14px;font-weight:600}
+  .privacy .btn:hover{background:rgba(243,236,220,.1)}
+
+  footer{padding:46px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--ink2);text-decoration:none;margin-left:22px}
+  .foot a:hover{color:var(--ink)}
+  @media(max-width:720px){nav a:not(.cta){display:none}.hero{padding:64px 0 56px}.story{padding:56px 0 30px}.bar{height:58px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top"><i></i>Mem</a>
+    <nav>
+      <a href="#story">A story</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a class="cta" href="mailto:hello@wuwowa.com?subject=Mem%20early%20access">Early access</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">A personal archive that listens</div>
+    <h1>Tell Mem your life.<br><em>It writes it back.</em></h1>
+    <p>Mem is a voice-first archive of a life. You call it. It asks the next question, listens to the answer,
+       and turns each telling into a story card: what happened, what you said, where it was, and what it felt
+       like looking back.</p>
+    <div class="row">
+      <a class="cta" href="mailto:hello@wuwowa.com?subject=Mem%20early%20access">Request early access</a>
+      <a class="cta ghost" href="#story">See a story it wrote</a>
+    </div>
+    <small>Android · a phone call with an AI biographer · your record, private by default.</small>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="head">
+      <div class="leftcol">
+        <div class="kicker">One call, one story</div>
+        <h2>A card written from the sound of your own voice</h2>
+        <p>Not a diary entry and not a transcript. Mem cuts the telling into the story, keeps your exact words
+           for the lines that matter, and leaves the rest in the audio one tap away.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px">What a card carries</h3>
+        <p style="color:var(--ink2);margin:0 0 18px"><b>Title and date.</b> Placed in a year — 2000 here, read from "eighth grade" — and a place, Red Hill, Hong Kong.</p>
+        <p style="color:var(--ink2);margin:0 0 18px"><b>Name.</b> The people in it are linked: dad, mom, sister. Tap one and the archive gathers everything they appear in.</p>
+        <p style="color:var(--ink2);margin:0 0 18px"><b>Said.</b> Two or three lines, copied exactly.</p>
+        <p style="color:var(--ink2);margin:0 0 18px"><b>Setting, and what it felt like.</b> The room and the furniture; the feeling then, and now.</p>
+        <p style="color:var(--ink2);margin:0"><b>Still unclear.</b> The places you hedged. They become the next call's questions.</p>
+      </div>
+
+      <div class="phone" aria-label="Example story card">
+        <div class="kind">Story · 1:53 in the call</div>
+        <h3>Chased Around the Table</h3>
+        <div class="meta">2000 (inferred) · Red Hill, Hong Kong</div>
+        <div class="chips"><span class="chip">dad ›</span><span class="chip">mom ›</span><span class="chip">sister ›</span></div>
+        <p class="sum">An eighth-grader mouths off to his father over video games, his father comes back from the
+          kitchen with a rolling pin, and the boy runs round the dining table until his mother and sister calm
+          things down.</p>
+        <h4>Said</h4>
+        <div class="said"><span>“Oh, you, you wait right here,”</span><span>“What? So you can hit me with that? Hell no.”</span><span>“Mom, where’s the ruler?”</span></div>
+        <h4>What it felt like</h4>
+        <p class="body">Stressful at the time, but quite funny when you look back at it.</p>
+        <h4>Still unclear</h4>
+        <ul><li>whether it was a Saturday or a weekday</li><li>what grade he was in, probably 8th</li></ul>
+        <div class="note">Read from a nine-minute call. Names and places in this sample are real ones from the record it came from.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Four steps, one of them yours</h2>
+    <div class="grid4">
+      <div class="step"><div class="n">01</div><h3>Talk</h3><p>Open the app and call Mem. It asks a question about your life. You answer as long as you like.</p></div>
+      <div class="step"><div class="n">02</div><h3>It cuts</h3><p>Each telling is cut into story units at the places a story actually turns — not at topic changes.</p></div>
+      <div class="step"><div class="n">03</div><h3>It writes</h3><p>A card: the summary, the exact lines, the setting, the feeling, and the edges it could not resolve.</p></div>
+      <div class="step"><div class="n">04</div><h3>It places</h3><p>Year, place, people and area come from the words and a timeline read across the whole archive.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="principles">
+  <div class="wrap">
+    <div class="kicker">What it is, and is not</div>
+    <h2>An archive, not a chat</h2>
+    <div class="cols3">
+      <div><div class="rule"></div><h3>Your words stay yours</h3><p>The recording and the transcript are kept. A story card points back to both; nothing is invented to fill a gap.</p></div>
+      <div><div class="rule"></div><h3>Doubt is shown</h3><p>When Mem is not sure — of a day, a school, a year — the card says so, and the uncertainty becomes a question for next time.</p></div>
+      <div><div class="rule"></div><h3>It is not a companion</h3><p>Mem does not chat for company, give advice, or pretend to be a person. It asks, it listens, it writes it down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div class="kicker" style="color:#D9B27A">Privacy</div>
+    <h2>Private by default. Always.</h2>
+    <p>Your record belongs to you. Mem shows nothing to anyone else unless you choose to share it, and sharing is
+       private by default. Your speech is transcribed by Soniox and the stories are written by a language model
+       (DeepSeek); those are the only outside services that see your words. You can export or delete everything
+       from the app.</p>
+    <a class="btn" href="privacy.html">Read the privacy policy</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>Mem is made by DDD Limited, Hong Kong.</div>
+    <div>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:hello@wuwowa.com">hello@wuwowa.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
