@@ -1,78 +1,123 @@
-<!doctype html><meta charset=utf-8><title>Mem — sharing and other voices (wireframes)</title>
+<!doctype html><meta charset=utf-8><title>Mem — sharing, other voices, contacts (wireframes)</title>
 <style>
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:44px 24px 60px}
 h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
-p.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:84ch;margin:0 0 10px}
+p.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:86ch;margin:0 0 8px}
 p.lede b{color:#1A1714}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:34px 24px;justify-items:center;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:34px 24px;justify-items:center;margin-top:28px}
 .cell{display:flex;flex-direction:column;align-items:center}
 .cap{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 9px;width:390px}
-.frame{width:390px;height:844px;background:#FBF8F4;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(50,35,20,.2);position:relative;display:flex;flex-direction:column}
-.pad{padding:22px 20px 0;flex:1;overflow:hidden}
-.kind{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8E93;font-weight:800}
+.frame{width:390px;height:844px;background:#F6F1E7;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(50,35,20,.2);position:relative;display:flex;flex-direction:column}
+.pad{padding:18px 20px 0;flex:1;overflow:hidden}
+.back{font-size:13px;color:#8A8377;font-weight:600;margin-bottom:10px}
+.kind{font-size:11.5px;letter-spacing:.6px;color:#2F4A3F;font-weight:700;text-transform:uppercase}
 .tr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.title{font-family:Georgia,serif;font-size:25px;line-height:1.22;margin:5px 0 4px}
-.play{width:42px;height:42px;border-radius:50%;background:#288878;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;margin-top:4px}
-.place{color:#288878;font-size:13.5px;font-weight:600;margin:2px 0 10px}
+.title{font-weight:700;font-size:29px;line-height:34px;margin:10px 0 4px;letter-spacing:-.2px}
+.notebook h1{font-family:Georgia,serif;font-weight:400;font-size:25px;line-height:1.28;letter-spacing:-.2px;margin:6px 0 0}
+.notebook .kicker{font-size:10.5px;letter-spacing:1.6px;font-weight:800;color:#8A8377;text-transform:uppercase}
+.notebook .sub{font-size:13px;color:#4A443D;margin:8px 0 0;line-height:19px}
+.play{width:42px;height:42px;border-radius:50%;background:#2F4A3F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;margin-top:4px}
+.place{color:#2F4A3F;font-size:13.5px;font-weight:600;margin:2px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chip{font-size:12px;background:#F1EAE0;border-radius:999px;padding:5px 10px;color:#5c534b}
+.chip{font-size:12px;background:#EFE8DA;border-radius:999px;padding:5px 10px;color:#4A443D}
 .thumbs{display:flex;gap:8px;margin-bottom:14px}
-.thumb{width:70px;height:92px;border-radius:10px;background:repeating-linear-gradient(45deg,#EDE2D2,#EDE2D2 8px,#F7F2EA 8px,#F7F2EA 16px);border:1px solid #EAE2D7}
+.thumb{width:70px;height:92px;border-radius:10px;background:repeating-linear-gradient(45deg,#E7DECF,#E7DECF 8px,#F2EBDE 8px,#F2EBDE 16px);border:1px solid #E4DCCE}
 .thumb.wide{width:116px;height:86px}
-.sum{font-size:15.5px;line-height:1.55;color:#26201B;margin:0 0 4px}
+.sum{font-size:15.5px;line-height:1.55;color:#1A1714;margin:0 0 4px}
 .actions{display:flex;gap:6px;margin:16px 0 0}
-.act{flex:1;text-align:center;background:#fff;border:1px solid #EAE2D7;border-radius:12px;padding:11px 4px;font-size:12.5px;font-weight:700;color:#288878}
-.act.only{flex:none;padding:11px 18px}
-.sharebtn{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px dashed #CFC2B0;border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:700;color:#288878;margin-top:10px}
-.shareline{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EAE2D7;border-radius:12px;padding:11px 12px;font-size:12.5px;margin-top:10px}
-.shareline b{color:#26201B;font-weight:700}
-.link{color:#288878;font-weight:700}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 20px 26px;box-shadow:0 -8px 30px rgba(40,30,20,.22)}
+.act{flex:1;text-align:center;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:11px 4px;font-size:12.5px;font-weight:700;color:#2F4A3F}
+.sharebtn{display:flex;align-items:center;justify-content:space-between;background:#E2EBE4;border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:700;color:#2F4A3F;margin-top:10px}
+.shareline{display:flex;justify-content:space-between;align-items:center;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:11px 12px;font-size:12.5px;margin-top:10px;color:#4A443D}
+.shareline b{color:#1A1714;font-weight:700}
+.link{color:#2F4A3F;font-weight:700}
+.newtag{font-size:9.5px;letter-spacing:.8px;font-weight:800;color:#A8641F;background:#F6E9D8;border-radius:5px;padding:2px 6px;margin-left:6px;text-transform:uppercase;vertical-align:1px}
+.section{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#8A8377;margin:20px 0 8px;text-transform:uppercase}
+.card{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(60,42,30,.04)}
+.ctitle{font-weight:700;font-size:17px;line-height:1.3;margin:0 0 3px}
+.cmeta{font-size:12px;color:#8A8377;margin:0 0 8px}
+.cgist{font-size:13.5px;line-height:1.5;color:#4A443D;margin:0}
+.cta{font-size:12.5px;font-weight:700;color:#2F4A3F;margin-top:10px;display:block}
+.onlyrow{display:flex;justify-content:space-between;font-size:13px;color:#4A443D;padding:2px 0}
+.hl{background:#E2EBE4;border-radius:12px;padding:13px 14px;margin-bottom:10px;font-size:13.5px;font-weight:700;color:#2F4A3F;display:flex;justify-content:space-between}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFDF8;border-radius:22px 22px 0 0;padding:18px 20px 26px;box-shadow:0 -8px 30px rgba(40,30,20,.22)}
 .sheet h3{font-size:19px;margin:0 0 2px}
-.sub{color:#8E8E93;font-size:12.5px}
-.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8E8E93;font-weight:800;margin:14px 0 6px}
-.input{border:1px solid #E4DCCE;background:#FBF8F4;border-radius:10px;padding:11px 12px;font-size:14px;color:#26201B}
-.input.big{height:96px;line-height:1.5;color:#4a443d}
+.sub2{color:#8A8377;font-size:12.5px}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A8377;font-weight:800;margin:14px 0 6px}
+.input{border:1px solid #E4DCCE;background:#FBF8F4;border-radius:10px;padding:11px 12px;font-size:14px;color:#1A1714}
+.input.big{height:70px;line-height:1.5;color:#4a443d}
 .note{font-size:12px;line-height:1.5;color:#7a6f63;margin:10px 0 0}
-.btn{display:block;text-align:center;background:#288878;color:#fff;border-radius:12px;padding:13px;font-weight:700;font-size:14.5px;margin-top:12px}
-.btn.ghost{background:#fff;border:1px solid #E4DCCE;color:#26201B}
-.banner{background:#DCEEE9;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#1F6F63;font-weight:600;margin-bottom:12px}
-.ovh{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8E93;font-weight:800;margin:20px 0 8px}
-.ocard{border:1px solid #EAE2D7;border-left:3px solid #5B4B9E;border-radius:12px;background:#fff;padding:12px 13px}
-.owho{font-weight:700;font-size:13px;color:#26201B}
-.otag{font-size:10.5px;color:#5B4B9E;background:#EDEAF7;border-radius:6px;padding:2px 6px;font-weight:700;margin-left:6px}
-.otext{font-size:14px;line-height:1.5;margin:6px 0 0;color:#26201B}
-.odate{font-size:11px;color:#8E8E93;margin-top:6px}
-.addacc{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EAE2D7;border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:700;color:#288878;margin-top:10px}
-.tabbar{display:flex;gap:8px;padding:8px 14px 16px;border-top:1px solid #EFE7DA;background:#FBF8F4}
-.tab{flex:1;text-align:center;font-size:11px;color:#8E8E93;font-weight:700;padding:6px 0}
-.tab.on{color:#1F6F63}
-.navback{font-size:12.5px;color:#8E8E93;margin-bottom:8px}
-.card{background:#fff;border:1px solid #EAE2D7;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(60,42,30,.04)}
-.highlight{border:1.5px dashed #288878}
-.hl{background:#DCEEE9;border-radius:14px;padding:13px 14px;margin-bottom:10px;font-size:13.5px;font-weight:700;color:#1F6F63;display:flex;justify-content:space-between}
-.ctitle{font-family:Georgia,serif;font-size:19px;line-height:1.25;margin:0 0 3px}
-.cmeta{font-size:12px;color:#8E8E93;margin:0 0 8px}
-.cgist{font-size:13.5px;line-height:1.5;color:#4a443d;margin:0}
-.cta{font-size:12.5px;font-weight:700;color:#288878;margin-top:10px;display:block}
-.pillrow{display:flex;gap:8px;margin-top:4px}
-.pill{border:1px solid #E4DCCE;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;color:#5c534b;background:#fff}
-.pill.on{background:#FBE9E1;border-color:#E9B79F;color:#A4451F}
-.footnote{font-size:11.5px;color:#8E8E93;line-height:1.5;margin-top:14px}
-.dim{opacity:.28}
+.btn{display:block;text-align:center;background:#2F4A3F;color:#FFFDF8;border-radius:12px;padding:13px;font-weight:700;font-size:14.5px;margin-top:12px}
+.btn.ghost{background:#FFFDF8;border:1px solid #E4DCCE;color:#1A1714}
+.banner{background:#E2EBE4;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#2F4A3F;font-weight:600;margin-bottom:12px}
+.ovh{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8A8377;font-weight:800;margin:18px 0 8px}
+.ocard{border:1px solid #E4DCCE;border-left:3px solid #A8641F;border-radius:12px;background:#FFFDF8;padding:12px 13px}
+.owho{font-weight:700;font-size:13px;color:#1A1714}
+.otag{font-size:10.5px;color:#A8641F;background:#F6E9D8;border-radius:6px;padding:2px 6px;font-weight:700;margin-left:6px}
+.vplay{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+.vplay .disc{width:30px;height:30px;border-radius:50%;background:#2F4A3F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.vdur{font-size:12px;color:#4A443D;font-weight:600}
+.otext{font-size:13.5px;line-height:1.5;margin:8px 0 0;color:#4A443D}
+.odate{font-size:11px;color:#8A8377;margin-top:6px}
+.addacc{display:flex;justify-content:space-between;align-items:center;background:#E2EBE4;border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:700;color:#2F4A3F;margin-top:10px}
+.tabbar{display:flex;gap:8px;padding:8px 14px 16px;border-top:1px solid #E9E1D3;background:#F6F1E7}
+.tab{flex:1;text-align:center;font-size:11px;color:#8A8377;font-weight:700;padding:6px 0}
+.tab.on{color:#2F4A3F}
+.footnote{font-size:11.5px;color:#8A8377;line-height:1.5;margin-top:12px}
+.dim{opacity:.26}
+.contactrow{display:flex;align-items:center;gap:11px;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:12px 13px;margin-bottom:8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#EFE8DA;color:#4A443D;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.cname{font-weight:700;font-size:14px;color:#1A1714}
+.csay{font-size:12px;color:#8A8377;margin-top:1px}
+.cstate{margin-left:auto;font-size:11px;font-weight:700;color:#2F4A3F;white-space:nowrap}
+.cstate.no{color:#8A8377;font-weight:600}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.pill{background:#EFE8DA;border-radius:999px;font-size:12.5px;color:#4A443D;padding:6px 11px}
+.pill.add{background:#FFFDF8;border:1px dashed #CFC2B0;color:#2F4A3F;font-weight:700}
+.fieldlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A8377;font-weight:800;margin:16px 0 6px}
+.door{display:flex;justify-content:space-between;align-items:center;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:13px 14px;font-size:14px;color:#1A1714;margin-bottom:8px}
+.door .arr{color:#8A8377}
+.mic{width:96px;height:96px;border-radius:50%;background:#2F4A3F;margin:22px auto 10px;display:flex;align-items:center;justify-content:center;color:#FFFDF8;font-size:30px}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:34px;margin:6px 0 2px}
+.wave i{display:block;width:4px;border-radius:2px;background:#A8641F;opacity:.8}
+.timer{text-align:center;font-size:13px;font-weight:700;color:#2F4A3F;letter-spacing:.5px}
+.prompt{font-family:Georgia,serif;font-size:19px;line-height:1.45;color:#1A1714;margin:10px 0 0}
+.promptnote{font-size:12px;color:#8A8377;margin-top:6px}
+.segrow{display:flex;gap:8px;margin-top:4px}
+.seg{flex:1;text-align:center;border:1px solid #E4DCCE;border-radius:10px;padding:9px;font-size:12.5px;font-weight:700;color:#4A443D;background:#FFFDF8}
+.seg.on{background:#E2EBE4;border-color:#B9D3C5;color:#2F4A3F}
 </style>
 <div class="wrap">
-<h1>Sharing and other voices — wireframes</h1>
-<p class="lede"><b>The trip flow.</b> David shares one story with one named account; they read it in the third person, hear the recording, and can write their own account of the occasion beside it. A share is a reference, not a copy, and David can take it back at any time. Eight screens, no design lock: this is the shape to argue with before the build.</p>
-<p class="lede" style="font-size:13.5px;color:#6b5c48">Not in this pass: default rules (“all family”, “everyone mentioned”), entity ↔ account linking, re-sharing, requests. The old passage-level sharing (per-field grants, keep = copy) is retired.</p>
+<h1>Sharing, other voices, contacts — wireframes v2</h1>
+<p class="lede"><b>Redrawn against the app as it is.</b> Same palette (bone paper #F6F1E7, deep green #2F4A3F, brass #A8641F), same type (Georgia for screen titles, Public Sans elsewhere), same buttons and rows: the story page keeps <b>Talk Now · Queue · More · Sources</b> with Hear it beside the title and year above it; the Notebook keeps its sections. New pieces are marked <span class="newtag">new</span>. 11 screens.</p>
+<p class="lede" style="font-size:13.5px;color:#6b5c48">Answers to the two notes: <b>Shared is a sub-screen of Notebook</b> (the "Shared with you" line on the Notebook, frame 1 → frame 5, back returns to Notebook). <b>Perspectives are spoken, not typed</b> — the recipient records (frame 7), the owner plays it (frame 8); a typed correction is offered only as the quick alternative. <b>Contacts</b> is a new home for people, nicknames, pronunciation and who can receive a story (frames 9–11).</p>
 
 <div class="grid">
 
-  <!-- 1 — story page, Share entry -->
-  <div class="cell"><div class="cap">1 · The story page — where Share sits</div>
+  <!-- 1 Notebook -->
+  <div class="cell"><div class="cap">1 · Notebook — a line in it leads to Shared</div>
+  <div class="frame notebook"><div class="pad">
+    <div class="back" style="margin-bottom:4px">&nbsp;</div>
+    <div class="kicker">3 SESSIONS FILED</div>
+    <h1>Your life, as far as it is written</h1>
+    <p class="sub">Where the record is thick and where it is thin, and what the next call will ask. The words themselves are in the Archive.</p>
+    <div class="section">TO FINISH · 1</div>
+    <div class="card" style="padding:12px 14px"><div class="ctitle" style="font-size:15px">A Drunken Call to Sheryl</div><div class="cmeta" style="margin:2px 0 0">Not finished — what happened that night isn’t in yet · <span class="link">Finish this ›</span></div></div>
+    <div class="section">THE QUEUE · 2 ON THE NEXT CALL</div>
+    <div class="card" style="padding:12px 14px"><div class="onlyrow"><span><b>next call</b> · the dinner at Noi</span><span style="color:#8A8377">›</span></div><div class="onlyrow"><span><b>then 2</b> · a story from the office</span><span style="color:#8A8377">›</span></div></div>
+    <div class="shareline" style="margin-top:0"><span>+ Add a photo</span></div>
+    <div class="hl" style="margin-top:10px"><span>Shared with you · 1 <span class="newtag">new</span></span><span>›</span></div>
+    <div class="section">OPEN THEMES</div>
+    <div class="card" style="padding:12px 14px"><div class="onlyrow"><span>· your father</span><span style="color:#8A8377">›</span></div></div>
+  </div>
+  <div class="tabbar"><div class="tab">Talk</div><div class="tab on">Notebook</div><div class="tab">Archive</div><div class="tab">Settings</div></div>
+  </div></div>
+
+  <!-- 2 Story page with Share -->
+  <div class="cell"><div class="cap">2 · Story page — the four buttons stay, Share sits below them</div>
   <div class="frame"><div class="pad">
+    <div class="back">‹ Notebook</div>
     <div class="kind">2002 · STORY · 1:53 in the call</div>
     <div class="tr"><div class="title">Chased Around the Table</div><div class="play">▶</div></div>
     <div class="place">Red Hill, Hong Kong ›</div>
@@ -80,68 +125,54 @@ p.lede b{color:#1A1714}
     <div class="thumbs"><div class="thumb"></div><div class="thumb wide"></div></div>
     <p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
     <div class="actions"><div class="act">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div>
-    <div class="sharebtn"><span>Share this story</span><span>›</span></div>
+    <div class="sharebtn"><span>Share this story <span class="newtag">new</span></span><span>›</span></div>
   </div></div></div>
 
-  <!-- 2 — share sheet -->
-  <div class="cell"><div class="cap">2 · Share sheet — one account, the whole story</div>
+  <!-- 3 Share sheet with contacts -->
+  <div class="cell"><div class="cap">3 · Share sheet — pick a contact, or a different email</div>
   <div class="frame">
-    <div class="pad dim"><div class="kind">2002 · STORY · 1:53 in the call</div><div class="title">Chased Around the Table</div><div class="place">Red Hill, Hong Kong ›</div><p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin…</p><div class="actions"><div class="act">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div></div>
+    <div class="pad dim"><div class="back">‹ Notebook</div><div class="kind">2002 · STORY · 1:53 in the call</div><div class="title">Chased Around the Table</div><div class="place">Red Hill, Hong Kong ›</div><p class="sum">A Saturday in eighth grade, a father in a terrible mood…</p><div class="actions"><div class="act">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div></div>
     <div class="sheet">
       <h3>Share this story</h3>
-      <div class="sub">One person. The whole story.</div>
-      <div class="label">Their account's email</div>
-      <div class="input">sue@family.com</div>
-      <div class="label">A note for yourself (optional)</div>
-      <div class="input">for the trip</div>
+      <div class="sub2">One person. The whole story.</div>
+      <div class="label">Who with?</div>
+      <div class="contactrow" style="margin-bottom:6px"><div class="avatar">S</div><div><div class="cname">Sue Wu</div><div class="csay">sue@family.com</div></div><div class="cstate">Share</div></div>
+      <div class="contactrow" style="margin-bottom:6px;opacity:.55"><div class="avatar">D</div><div><div class="cname">Dad</div><div class="csay">no account yet</div></div><div class="cstate no">not yet</div></div>
+      <div class="contactrow" style="margin-bottom:6px"><div class="avatar">D</div><div><div class="cname">Dino</div><div class="csay">dino@…</div></div><div class="cstate">Share</div></div>
+      <div class="link" style="font-size:12.5px;margin-top:2px">Use a different email ›</div>
       <p class="note">The whole story travels: the words, the recording, the people and the place. Only this account can read it. You can take it back at any time.</p>
-      <div class="btn">Share</div>
       <div class="btn ghost">Cancel</div>
     </div>
   </div></div>
 
-  <!-- 3 — story page after sharing -->
-  <div class="cell"><div class="cap">3 · After sharing — who has it, and Revoke</div>
+  <!-- 4 After share -->
+  <div class="cell"><div class="cap">4 · After sharing — who has it, and Revoke</div>
   <div class="frame"><div class="pad">
+    <div class="back">‹ Notebook</div>
     <div class="kind">2002 · STORY · 1:53 in the call</div>
     <div class="tr"><div class="title">Chased Around the Table</div><div class="play">▶</div></div>
     <div class="place">Red Hill, Hong Kong ›</div>
     <div class="chips"><span class="chip">school ›</span><span class="chip">Dad ›</span><span class="chip">Mom ›</span><span class="chip">Sister ›</span></div>
     <p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
     <div class="actions"><div class="act">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div>
-    <div class="shareline"><span>Shared with <b>sue@family.com</b> · 22 Dec</span><span class="link">Revoke</span></div>
-    <div class="footnote">Revoke takes it back at once: her next look at it is “not found”. Her own account of the story, if she wrote one, stays hers.</div>
+    <div class="shareline"><span>Shared with <b>Sue Wu</b> · 22 Dec</span><span class="link">Revoke</span></div>
+    <div class="footnote">Revoke takes it back at once: her next look is “not found”. An account she recorded about it stays hers.</div>
   </div></div></div>
 
-  <!-- 4 — recipient notebook -->
-  <div class="cell"><div class="cap">4 · Her Notebook — the shared shelf is one tap away</div>
-  <div class="frame">
-    <div class="pad">
-      <div class="kind">Tuesday 22 December</div>
-      <div class="title" style="margin-bottom:14px">Notebook</div>
-      <div class="hl"><span>Shared with you · 1</span><span>›</span></div>
-      <div class="card"><div class="ctitle">Chased Around the Table</div><div class="cmeta">from David · 22 Dec</div><p class="cgist">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin…</p><span class="cta">Read ›</span></div>
-      <p class="footnote">Nothing here is in her own record, and nothing is in her call plan. Only what David chose to share reaches this shelf.</p>
-    </div>
-    <div class="tabbar"><div class="tab">Talk</div><div class="tab on">Notebook</div><div class="tab">Archive</div><div class="tab">Settings</div></div>
-  </div></div>
+  <!-- 5 Shared sub-screen -->
+  <div class="cell"><div class="cap">5 · Shared — a sub-screen of Notebook (back = Notebook)</div>
+  <div class="frame"><div class="pad">
+    <div class="back">‹ Notebook</div>
+    <div class="title" style="font-size:25px;margin:0 0 14px">Shared</div>
+    <div class="section" style="margin-top:0">WITH YOU</div>
+    <div class="card"><div class="ctitle">Chased Around the Table</div><div class="cmeta">from David · 22 Dec</div><p class="cgist">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin…</p><span class="cta">Read ›</span></div>
+    <div class="section">BY YOU</div>
+    <div class="card"><div class="ctitle">Chased Around the Table</div><div class="cmeta">to Sue Wu · 22 Dec</div><span class="cta">Revoke</span></div>
+    <p class="footnote">Nothing shared lives in your own record; the shelf is the only door to it.</p>
+  </div></div></div>
 
-  <!-- 5 — shared shelf both directions -->
-  <div class="cell"><div class="cap">5 · Shared — with you, and by you</div>
-  <div class="frame">
-    <div class="pad">
-      <div class="navback">‹ Notebook</div>
-      <div class="title" style="margin-bottom:14px">Shared</div>
-      <div class="ovh" style="margin-top:0">With you</div>
-      <div class="card"><div class="ctitle">Chased Around the Table</div><div class="cmeta">from David · 22 Dec</div><p class="cgist">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin…</p><span class="cta">Read ›</span></div>
-      <div class="ovh">By you</div>
-      <div class="card"><div class="ctitle">Chased Around the Table</div><div class="cmeta">to sue@family.com · 22 Dec</div><span class="cta">Revoke</span></div>
-    </div>
-    <div class="tabbar"><div class="tab">Talk</div><div class="tab on">Notebook</div><div class="tab">Archive</div><div class="tab">Settings</div></div>
-  </div></div>
-
-  <!-- 6 — reading a shared story -->
-  <div class="cell"><div class="cap">6 · Her view of the story — third person, her voice, no controls of his</div>
+  <!-- 6 Her read -->
+  <div class="cell"><div class="cap">6 · Her view — third person, Hear it, More, Sources; no owner buttons</div>
   <div class="frame"><div class="pad">
     <div class="banner">Shared with you by David · 22 Dec 2026</div>
     <div class="kind">2002 · STORY · 1:53 in the call</div>
@@ -149,41 +180,96 @@ p.lede b{color:#1A1714}
     <div class="place">Red Hill, Hong Kong ›</div>
     <div class="chips"><span class="chip">school ›</span><span class="chip">Dad ›</span><span class="chip">Mom ›</span><span class="chip">Sister ›</span></div>
     <p class="sum">A Saturday in eighth grade, his father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
-    <div class="actions"><div class="act">More</div><div class="act">Sources</div></div>
-    <div class="ovh">Other voices</div>
-    <div class="addacc"><span>Add your account of this</span><span>›</span></div>
-    <p class="footnote">She reads it as he tells it, in the third person. No Talk Now, no Queue, no Share: the story is his, not a copy in her record.</p>
+    <div class="actions"><div class="act" style="flex:none;padding-left:18px;padding-right:18px">More</div><div class="act" style="flex:none;padding-left:18px;padding-right:18px">Sources</div></div>
+    <div class="ovh">OTHER VOICES</div>
+    <p class="cmeta" style="margin:0 0 2px">Nothing yet.</p>
+    <div class="addacc"><span>Add your account of this · by voice</span><span>›</span></div>
+    <p class="footnote">The story is his; she reads it as he tells it. No Talk Now, no Queue, no Share.</p>
   </div></div></div>
 
-  <!-- 7 — add your account sheet -->
-  <div class="cell"><div class="cap">7 · Add your account — beside his words, never in them</div>
-  <div class="frame">
-    <div class="pad dim"><div class="banner">Shared with you by David · 22 Dec 2026</div><div class="kind">2002 · STORY</div><div class="title">Chased Around the Table</div><p class="sum">A Saturday in eighth grade, his father in a terrible mood, and a rolling pin…</p></div>
-    <div class="sheet">
-      <h3>Your account of this</h3>
-      <div class="sub">On “Chased Around the Table”, David's story.</div>
-      <div class="label">What are you adding?</div>
-      <div class="pillrow"><span class="pill on">Your account</span><span class="pill">A correction</span></div>
-      <div class="label">In your own words</div>
-      <div class="input big">I was in the kitchen. I remember Dad coming in and asking where the ruler was, and then seeing him come out with the rolling pin…</div>
-      <p class="note">It stands beside David's story with your name on it. His words are not changed.</p>
-      <div class="btn">Save</div>
-      <div class="btn ghost">Cancel</div>
-    </div>
-  </div></div>
-
-  <!-- 8 — owner sees the other voice -->
-  <div class="cell"><div class="cap">8 · His story page — her account sits under his</div>
+  <!-- 7 Voice capture -->
+  <div class="cell"><div class="cap">7 · Add your account — spoken, a short recording (NEW)</div>
   <div class="frame"><div class="pad">
+    <div class="back" style="margin-bottom:4px">‹ Close</div>
+    <div class="kind">YOUR ACCOUNT <span class="newtag">new</span></div>
+    <div class="title" style="font-size:23px;line-height:28px">Chased Around the Table</div>
+    <div class="cmeta" style="margin:2px 0 0">David’s story</div>
+    <div class="prompt">“Tell me what you remember about that day.”</div>
+    <div class="mic">●</div>
+    <div class="wave"><i style="height:8px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:26px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:12px"></i></div>
+    <div class="timer">0:12 · recording · tap to stop</div>
+    <div class="btn">Stop</div>
+    <div class="btn ghost" style="margin-top:8px">Type a short correction instead</div>
+    <p class="note" style="text-align:center">It will sit beside David’s story with your name on it. His words stay as he said them.</p>
+  </div></div></div>
+
+  <!-- 8 Owner sees voice perspective -->
+  <div class="cell"><div class="cap">8 · His page — her account plays; he can read it too</div>
+  <div class="frame"><div class="pad">
+    <div class="back">‹ Notebook</div>
     <div class="kind">2002 · STORY · 1:53 in the call</div>
     <div class="tr"><div class="title">Chased Around the Table</div><div class="play">▶</div></div>
     <div class="place">Red Hill, Hong Kong ›</div>
     <div class="chips"><span class="chip">school ›</span><span class="chip">Dad ›</span><span class="chip">Mom ›</span><span class="chip">Sister ›</span></div>
     <p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
     <div class="actions"><div class="act">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div>
-    <div class="shareline"><span>Shared with <b>sue@family.com</b> · 22 Dec</span><span class="link">Revoke</span></div>
-    <div class="ovh">Other voices</div>
-    <div class="ocard"><div class="owho">Sue <span class="otag">her account</span></div><p class="otext">I was in the kitchen. I remember Dad coming in and asking where the ruler was, and then seeing him come out with the rolling pin…</p><div class="odate">22 Dec 2026</div></div>
+    <div class="shareline"><span>Shared with <b>Sue Wu</b> · 22 Dec</span><span class="link">Revoke</span></div>
+    <div class="ovh">OTHER VOICES</div>
+    <div class="ocard"><div class="owho">Sue <span class="otag">her account</span></div><div class="vplay"><div class="disc">▶</div><span class="vdur">0:24</span></div><p class="otext">I was in the kitchen. I remember Dad coming in and asking where the ruler was, and then seeing him come out with the rolling pin…</p><div class="odate">Recorded 22 Dec 2026</div></div>
+  </div></div></div>
+
+  <!-- 9 Settings with Contacts door -->
+  <div class="cell"><div class="cap">9 · Settings — where Contacts lives (new door in the existing list)</div>
+  <div class="frame"><div class="pad">
+    <div class="back" style="margin-bottom:4px">&nbsp;</div>
+    <div class="title" style="font-size:25px;margin-top:0">How she asks</div>
+    <div class="cmeta" style="margin:4px 0 0">Every change takes effect on the next call.</div>
+    <div class="section">how stories read</div>
+    <div class="card" style="padding:12px 14px"><div class="onlyrow"><span><b>As I said it</b> — your words, tidied</span><span>✓</span></div><div class="onlyrow" style="color:#8A8377"><span>Spoken retelling</span></div><div class="onlyrow" style="color:#8A8377"><span>As Mem tells it</span></div></div>
+    <div class="section">people <span class="newtag">new</span></div>
+    <div class="door"><span>Contacts<br><span style="font-size:12px;color:#8A8377">names, nicknames, how to say them, who can be shared with</span></span><span class="arr">›</span></div>
+    <div class="section">my account</div>
+    <div class="door"><span>Account</span><span class="arr">›</span></div>
+    <div class="door"><span>Usage</span><span class="arr">›</span></div>
+    <div class="section">this phone</div>
+    <div class="door"><span>Require login each time</span><span class="arr">›</span></div>
+    <div class="door"><span>About Mem</span><span class="arr">›</span></div>
+  </div>
+  <div class="tabbar"><div class="tab">Talk</div><div class="tab">Notebook</div><div class="tab">Archive</div><div class="tab on">Settings</div></div>
+  </div></div>
+
+  <!-- 10 Contacts list -->
+  <div class="cell"><div class="cap">10 · Contacts — the people in your stories and who can receive them (NEW)</div>
+  <div class="frame"><div class="pad">
+    <div class="back">‹ Settings</div>
+    <div class="title" style="font-size:25px;margin:0 0 4px">Contacts</div>
+    <div class="cmeta" style="margin:0 0 14px">The people in your stories: their names, how to say them, and who can receive a story.</div>
+    <div class="contactrow"><div class="avatar">S</div><div><div class="cname">Sue Wu</div><div class="csay">say “Soo” · nicknames: Sue, Mum</div></div><div class="cstate">sharing ✓</div></div>
+    <div class="contactrow"><div class="avatar">D</div><div><div class="cname">Dad</div><div class="csay">nickname: 阿爸</div></div><div class="cstate no">no account yet</div></div>
+    <div class="contactrow"><div class="avatar">G</div><div><div class="cname">Gon-soo</div><div class="csay">say “Gon-soo” · nicknames: Gon-su, Gonsu</div></div><div class="cstate">sharing ✓</div></div>
+    <div class="contactrow"><div class="avatar">H</div><div><div class="cname">Hannah Uzinski</div><div class="csay">say “Yoo-sin-ski” · nickname: Hannah</div></div><div class="cstate no">no account yet</div></div>
+    <div class="contactrow"><div class="avatar">D</div><div><div class="cname">Dino</div><div class="csay">nicknames: Dino</div></div><div class="cstate no">no account yet</div></div>
+    <div class="link" style="font-size:13px;margin-top:10px">+ Add a contact</div>
+  </div></div></div>
+
+  <!-- 11 Contact detail -->
+  <div class="cell"><div class="cap">11 · Contact — edit name, nicknames, pronunciation, account email (NEW)</div>
+  <div class="frame"><div class="pad">
+    <div class="back">‹ Contacts</div>
+    <div class="title" style="font-size:25px;margin:0 0 12px">Sue Wu</div>
+    <div class="fieldlabel">Name</div>
+    <div class="input">Sue Wu</div>
+    <div class="fieldlabel">Nicknames</div>
+    <div class="pillrow"><span class="pill">Sue</span><span class="pill">Mum</span><span class="pill add">+ Add</span></div>
+    <div class="fieldlabel">How to say it</div>
+    <div class="input">Soo</div>
+    <div class="cmeta" style="margin:5px 0 0">Used when Mem speaks her name, and shown with it.</div>
+    <div class="fieldlabel">Sharing account</div>
+    <div class="input">sue@family.com</div>
+    <div class="cmeta" style="margin:5px 0 0">She can be picked in Share. One account per contact.</div>
+    <div class="fieldlabel">Stories</div>
+    <div class="card" style="padding:11px 13px;margin-bottom:0"><div class="onlyrow"><span>Shared with her</span><span><b>1</b> · <span class="link">See</span></span></div></div>
+    <div class="btn">Save</div>
   </div></div></div>
 
 </div>
