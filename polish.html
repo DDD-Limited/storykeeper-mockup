@@ -1,0 +1,268 @@
+<!doctype html><meta charset=utf-8><title>Mem · the polish kit (review page)</title>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 24px 60px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
+p.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:88ch;margin:0 0 8px}
+p.lede b{color:#1A1714}
+.sec{margin-top:38px}
+.sh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A8641F;font-weight:800;margin:0 0 3px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}
+.sn{font-size:13.5px;line-height:1.55;color:#4A443D;max-width:84ch;margin:0 0 14px}
+.sn b{color:#1A1714}
+.panel{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fam{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:18px;padding:14px 16px}
+.fam h3{font-size:15px;margin:10px 0 2px}
+.fam p{font-size:12.5px;line-height:1.5;color:#4A443D;margin:4px 0 0}
+.sw{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid rgba(26,23,20,.10)}
+.sw span{flex:1}
+.cap{font-size:11px;font-family:ui-monospace,Menlo,monospace;color:#8A8377;margin-top:7px;line-height:1.55}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.it{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:14px;padding:14px 6px 11px;text-align:center}
+.disc{width:56px;height:56px;border-radius:28px;background:#E2EBE4;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.it b{display:block;font-size:12.5px;font-weight:700}
+.it i{display:block;font-style:normal;font-size:10.5px;color:#8A8377;font-family:ui-monospace,Menlo,monospace;margin-top:2px}
+svg.ic{fill:none;stroke:#2F4A3F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sizes{display:flex;align-items:flex-end;gap:26px;margin-top:14px;padding:6px 4px 0}
+.sz{text-align:center;font-size:11px;color:#8A8377;font-family:ui-monospace,Menlo,monospace}
+.sz div{margin-bottom:6px}
+table.ts{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ts th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8A8377;padding:0 10px 8px 0;font-weight:800}
+table.ts td{padding:7px 10px 7px 0;border-top:1px solid rgba(26,23,20,.10)}
+table.ts td.n{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#4A443D}
+table.ts td.s{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#2F4A3F;font-weight:700}
+.samp{display:flex;align-items:center;gap:18px;margin-top:14px;flex-wrap:wrap}
+.card{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:18px;padding:16px;box-shadow:0 3px 12px rgba(108,81,64,.045)}
+.card .ct{font-weight:700;font-size:17px;margin:0 0 4px}
+.card .cg{font-size:14px;color:#4A443D;line-height:1.5;margin:0}
+.pill{display:inline-block;background:#EFE8DA;color:#4A443D;border-radius:999px;padding:5px 11px;font-size:12px}
+.kv{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#8A8377;margin-top:9px;line-height:1.6}
+.pressrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ps{background:#FBF8F4;border:1px dashed #D8CBB6;border-radius:14px;padding:16px;text-align:center}
+.ps .lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;font-weight:800;margin-bottom:12px}
+.demo-btn{display:inline-flex;align-items:center;gap:8px;background:#2F4A3F;color:#FFFDF8;font-weight:600;font-size:14px;border-radius:18px;padding:11px 18px;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.demo-btn.rest{transform:scale(1)}
+.demo-btn.press{transform:scale(.96);background:#24382F}
+.demo-card{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:18px;padding:14px;text-align:left;box-shadow:0 3px 12px rgba(108,81,64,.045);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.demo-card.press{transform:scale(.975)}
+.demo-card b{font-size:15px}.demo-card p{font-size:13px;color:#4A443D;margin:3px 0 0}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.05);opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.playwrap{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;position:relative}
+.ring{position:absolute;inset:0;border-radius:50%;background:#E2EBE4;animation:breathe 1800ms ease-in-out infinite}
+.playcore{position:relative;width:56px;height:56px;border-radius:50%;background:#2F4A3F;display:flex;align-items:center;justify-content:center}
+.wavebox{display:flex;align-items:center;gap:4px;height:44px}
+.wavebox i{display:block;width:5px;height:34px;border-radius:3px;background:#2F4A3F;animation:wave 900ms ease-in-out infinite}
+.mt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.mt div{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:14px;padding:13px 15px}
+.mt b{display:block;font-size:13.5px}
+.mt p{font-size:12.5px;line-height:1.5;color:#4A443D;margin:4px 0 0}
+.empty{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.es{background:#F6F1E7;border:1px solid #E4DCCE;border-radius:16px;padding:22px 16px;text-align:center}
+.es .eic{animation:floaty 2000ms ease-in-out infinite;display:inline-block;margin-bottom:6px}
+.es b{display:block;font-size:14.5px;margin:2px 0 3px}
+.es p{font-size:12.5px;color:#4A443D;margin:0;line-height:1.5}
+.es .eb{display:inline-block;margin-top:10px;background:#2F4A3F;color:#FFFDF8;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.bacap{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 8px}
+.frame{width:390px;max-width:100%;background:#F6F1E7;border-radius:26px;box-shadow:0 10px 30px rgba(50,35,20,.2);padding:20px 20px 22px;overflow:hidden}
+.headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kick{font-size:10.5px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase;margin:10px 0 0}
+.inbox{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.badge{position:absolute;top:4px;right:3px;min-width:17px;height:17px;border-radius:9px;background:#A8641F;color:#FFFDF8;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.fh1{font-size:26px;line-height:33px;letter-spacing:-.2px;margin:6px 0 0;font-weight:600;color:#1A1714}
+.fsub{font-size:13px;color:#4A443D;margin:8px 0 0;line-height:19px}
+.arrow{text-align:center;font-size:12px;color:#7c6a50;margin:10px 0 0;font-weight:700}
+.btnrow{display:flex;gap:8px;margin-top:18px}
+.abtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 4px;border-radius:18px;background:#FFFDF8;color:#2F4A3F;font-size:14px;font-weight:600;font-family:inherit}
+.abtn.pri{background:#2F4A3F;color:#FFFDF8}
+.abtn svg{width:18px;height:18px}
+.foot{margin-top:34px;font-size:13px;color:#4A443D}
+.foot a{color:#2F4A3F;font-weight:700}
+</style>
+<div class="wrap">
+<h1>The polish kit</h1>
+<p class="lede"><b>Polish, not layout.</b> The screens stay where they are. This is the visual kit underneath them: the five colour families, one icon set, the type scale, card surfaces and shadows, press states, motion, and empty states · then two real screens before and after, with the same words and the same positions. Every value is the one the app already draws with (<b>app/src/theme/colors.ts, typography.ts, spacing.ts, motion.ts</b>), collected in one page so the pass can be judged in a single look.</p>
+
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
+<symbol id="i-notebook" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
+<div class="sec">
+<div class="sh">01 · Colour</div>
+<h2>Five families, one job each</h2>
+<p class="sn">Bone is the paper. Deep green is structure and the primary action. Brass is anything you can touch that is not primary. Oxblood is disagreement and corrections only · never decoration. Slate is another person's voice. Contrast figures below are measured against bone <b>#F6F1E7</b>; the rule is no reading text below 4.5:1.</p>
+<div class="cols3">
+<div class="fam"><div class="sw"><span style="background:#F6F1E7"></span><span style="background:#FFFDF8"></span><span style="background:#EFE8DA"></span><span style="background:#E4DCCE"></span></div>
+<div class="cap">#F6F1E7 bone · #FFFDF8 card · #EFE8DA sand · #E4DCCE line</div><h3>Bone</h3><p>The ground, the paper card, the chip and the hairline. No pure white anywhere but ink on a green button.</p></div>
+<div class="fam"><div class="sw"><span style="background:#2F4A3F"></span><span style="background:#24382F"></span><span style="background:#E2EBE4"></span></div>
+<div class="cap">#2F4A3F deep · #24382F pressed · #E2EBE4 soft</div><h3>Deep green</h3><p>8.59:1 on bone; white on deep 9.67:1; deep on soft 7.94:1. Titles, primary buttons, icons, the inbox door.</p></div>
+<div class="fam"><div class="sw"><span style="background:#A8641F"></span><span style="background:#8A5218"></span><span style="background:#F6E9D8"></span></div>
+<div class="cap">#A8641F brass · #8A5218 pressed · #F6E9D8 soft</div><h3>Brass</h3><p>4.14:1 on bone · accents, badges and uppercase labels only, never body copy. The second thing you can press.</p></div>
+<div class="fam"><div class="sw"><span style="background:#8C3A2E"></span><span style="background:#F5E3DF"></span></div>
+<div class="cap">#8C3A2E oxblood · #F5E3DF soft</div><h3>Oxblood</h3><p>6.76:1 on bone. Wrong words, withdrawn lines, a correction, an error · and nothing else.</p></div>
+<div class="fam"><div class="sw"><span style="background:#5B6B73"></span><span style="background:#E6ECEF"></span></div>
+<div class="cap">#5B6B73 slate · #E6ECEF soft</div><h3>Slate</h3><p>4.91:1 on bone. Another person's voice: their bubbles, their cards, their name on a shelf.</p></div>
+<div class="fam"><div class="sw"><span style="background:#1A1714"></span><span style="background:#4A443D"></span><span style="background:#8A8377"></span></div>
+<div class="cap">#1A1714 ink · #4A443D secondary · #8A8377 tertiary</div><h3>Ink</h3><p>15.85:1 and 8.54:1. Tertiary is 3.34:1 · for 800-weight uppercase labels at 10–11px with letterspacing only, never for a sentence.</p></div>
+</div>
+</div>
+<div class="sec">
+<div class="sh">02 · Icons</div>
+<h2>One line family, always next to its word</h2>
+<p class="sn">Ten icons from the Feather line family the build already ships (2px stroke, round caps and joins, 24 grid). Sizes are tokens, not choices: 18 / 22 / 26 / 34. Every icon sits beside its word, except the inbox door in the header, which carries a spoken label. A tap target is at least 44×44 whatever the icon size is.</p>
+<div class="icons">
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-inbox"/></svg></div><b>Inbox</b><i>inbox</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-share"/></svg></div><b>Share</b><i>share-2</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-play"/></svg></div><b>Play</b><i>play</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-mic"/></svg></div><b>Mic</b><i>mic</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-back"/></svg></div><b>Back</b><i>chevron-left</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-more"/></svg></div><b>More</b><i>more-horizontal</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-check"/></svg></div><b>Check</b><i>check</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-archive"/></svg></div><b>Archive</b><i>archive</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-notebook"/></svg></div><b>Notebook</b><i>book-open</i></div>
+<div class="it"><div class="disc"><svg class="ic" width="26" height="26"><use href="#i-settings"/></svg></div><b>Settings</b><i>settings</i></div>
+</div>
+<div class="sizes">
+<div class="sz"><div><svg class="ic" width="18" height="18"><use href="#i-inbox"/></svg></div>18 sm</div>
+<div class="sz"><div><svg class="ic" width="22" height="22"><use href="#i-inbox"/></svg></div>22 md</div>
+<div class="sz"><div><svg class="ic" width="26" height="26"><use href="#i-inbox"/></svg></div>26 lg</div>
+<div class="sz"><div><svg class="ic" width="34" height="34" style="stroke:#8A8377"><use href="#i-inbox"/></svg></div>34 xl · empty state</div>
+</div>
+</div>
+<div class="sec">
+<div class="sh">03 · Type</div>
+<h2>Public Sans, one scale, three sizes the reader picks</h2>
+<p class="sn">400 for body, 600 for titles, labels and buttons, 700 for the rare emphasis. The reader chooses 小 / 中 / 大 once (我 → 字体大小) and every screen follows the same column. The table is the app's own <b>FONT_SIZES</b>.</p>
+<div class="panel">
+<table class="ts">
+<tr><th>Token</th><th>小</th><th>中</th><th>大</th><th>Where</th></tr>
+<tr><td class="n">display</td><td class="s">44</td><td class="s">48</td><td class="s">52</td><td>one per app: the splash and a single moment</td></tr>
+<tr><td class="n">largeTitle / title1</td><td class="s">28</td><td class="s">30</td><td class="s">34</td><td>a screen's own name</td></tr>
+<tr><td class="n">title2</td><td class="s">24</td><td class="s">26</td><td class="s">30</td><td>sheet headings</td></tr>
+<tr><td class="n">title3</td><td class="s">22</td><td class="s">24</td><td class="s">28</td><td>card headings</td></tr>
+<tr><td class="n">headline</td><td class="s">18</td><td class="s">20</td><td class="s">22</td><td>600, same size as body</td></tr>
+<tr><td class="n">body</td><td class="s">18</td><td class="s">20</td><td class="s">22</td><td>400, the anchor of the scale</td></tr>
+<tr><td class="n">button</td><td class="s">20</td><td class="s">22</td><td class="s">24</td><td>600</td></tr>
+<tr><td class="n">callout</td><td class="s">16</td><td class="s">18</td><td class="s">20</td><td>a line beside a control</td></tr>
+<tr><td class="n">subhead / footnote</td><td class="s">15</td><td class="s">16</td><td class="s">18</td><td>secondary lines</td></tr>
+<tr><td class="n">caption</td><td class="s">13</td><td class="s">14</td><td class="s">16</td><td>legal and dates</td></tr>
+</table>
+</div>
+</div>
+<div class="sec">
+<div class="sh">04 · Surfaces</div>
+<h2>Paper on paper: a hairline, a soft shadow, one radius</h2>
+<p class="sn">A card is bone's lighter sheet · <b>#FFFDF8</b>, a 1px <b>#E4DCCE</b> line, radius <b>18</b> (14 small, 20 sheets, 28 the phone frame) and the card shadow <b>0 3px 12px rgba(108,81,64,.045)</b>. The pop shadow (0 6px 22px rgba(96,69,54,.14)) is only for a sheet or a popover, never for a card resting on the page. Nested corners are concentric: the inner radius is the outer minus the padding.</p>
+<div class="cols2">
+<div class="panel" style="margin:0">
+<div style="display:flex;gap:14px;align-items:flex-start">
+<div class="card" style="flex:1"><p class="ct">Chased Around the Table</p><p class="cg">The year the whole family ran round the kitchen table after one slice of cake, and nobody would say whose turn it was.</p></div>
+<div style="width:150px">
+<span class="pill">2 parts</span> <span class="pill">Chapel</span>
+<div class="kv">card · #FFFDF8<br>line · #E4DCCE 1px<br>radius · 18<br>padding · 16<br>shadow · 0 3px 12px<br>rgba(108,81,64,.045)</div>
+</div>
+</div>
+</div>
+<div class="panel" style="margin:0">
+<div style="background:#F6F1E7;border:1px solid #E4DCCE;border-radius:20px;padding:10px">
+<div style="background:#FFFDF8;border:1px solid #E4DCCE;border-radius:10px;padding:14px">
+<div class="kv" style="margin:0">outer radius 20, padding 10 → inner 10<br>(concentric: 20 − 10 = 10)</div>
+<p class="cg" style="margin-top:6px">An inner radius larger than outer minus padding is the most common way a tidy card reads as slightly wrong.</p>
+</div></div>
+<div class="kv">pills · radius 999 · chip #EFE8DA, text #4A443D<br>hairline on paper · rgba(26,23,20,.10)</div>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sh">05 · Press</div>
+<h2>The surface takes the press, it does not blink</h2>
+<p class="sn">Down is faster than up on purpose: the press spring runs in at speed 40, bounciness 0, and settles out at speed 18, bounciness 6 · transform and opacity on the native driver only, so nothing reflows. Cards take a 0.975 scale, buttons and pills 0.96, full-width bars none. A hard opacity flip (0.94, 0.85, 0.5) is the single cheapest thing that makes an app feel unfinished; the number was hand-written 107 times before the spring and should not return.</p>
+<div class="pressrow">
+<div class="ps"><div class="lab">resting</div><span class="demo-btn rest"><svg class="ic" width="18" height="18" style="stroke:#FFFDF8"><use href="#i-mic"/></svg>Talk Now</span></div>
+<div class="ps"><div class="lab">pressed · scale 0.96</div><span class="demo-btn press"><svg class="ic" width="18" height="18" style="stroke:#FFFDF8"><use href="#i-mic"/></svg>Talk Now</span></div>
+<div class="ps"><div class="lab">card pressed · 0.975</div><div class="demo-card press"><b>Chased Around the Table</b><p>2 parts · Chapel</p></div></div>
+</div>
+</div>
+<div class="sec">
+<div class="sh">06 · Motion</div>
+<h2>140, 220, 320 · and two slow loops that mean “alive”</h2>
+<p class="sn">One ease-out curve for everything: <b>cubic-bezier(0.22,1,0.36,1)</b>. Transitions live in the 140–320ms band. Two loops sit outside it on purpose, because they are not a response to a tap: the play pulse (breathe, 1800ms each way, 0.94→1.05) and the empty-state drift (float, 2000ms, ±3px). At most one runs on a screen, and both stop under Reduce Motion.</p>
+<div class="cols2">
+<div class="panel" style="margin:0;display:flex;gap:22px;align-items:center">
+<div class="playwrap"><div class="ring"></div><div class="playcore"><svg class="ic" width="24" height="24" style="stroke:#FFFDF8"><use href="#i-play"/></svg></div></div>
+<div style="flex:1">
+<div class="kv" style="margin:0"><b style="color:#1A1714;font-family:inherit;font-size:13px">Play pulse</b><br>Breathe: 0.94 → 1.05 scale, 1800ms each way, ease in-out.<br>Runs while a voice is ready or speaking.<br><b style="color:#1A1714;font-family:inherit;font-size:13px">Screen transitions</b><br>Push: slide in from the right, 320ms, no bounce.<br>Back: 220ms reverse. Sheet: rise 220ms over a dim.<br>Fast state flip: 140ms.</div>
+</div>
+</div>
+<div class="panel" style="margin:0;display:flex;gap:22px;align-items:center">
+<div class="wavebox"><i style="animation-delay:0ms"></i><i style="animation-delay:120ms;height:26px"></i><i style="animation-delay:240ms;height:38px"></i><i style="animation-delay:60ms;height:22px"></i><i style="animation-delay:180ms;height:34px"></i><i style="animation-delay:300ms"></i><i style="animation-delay:90ms;height:24px"></i></div>
+<div style="flex:1">
+<div class="kv" style="margin:0"><b style="color:#1A1714;font-family:inherit;font-size:13px">Recording wave</b><br>Crests roll along the line at the display's frame rate while the mic is live.<br>Breathes only while speaking · never while waiting or loading.<br>Held still it sits at half height, calm but not flat.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sec">
+<div class="sh">07 · Empty states</div>
+<h2>One drifting icon, one plain sentence, at most one action</h2>
+<p class="sn">An empty screen is not an error and not a debt. The icon is the 34px token in tertiary grey on the soft disc, drifting 2px for 2000ms; the words are the app's own second-person voice; the action is the next step and nothing more. Counts that read as a debt ("23 left") do not appear here.</p>
+<div class="empty">
+<div class="es"><span class="eic"><div class="disc" style="background:#EFE8DA"><svg class="ic" width="34" height="34" style="stroke:#8A8377"><use href="#i-notebook"/></svg></div></span><b>Nothing filed yet</b><p>The first call is the only step. Mem asks, you talk.</p><span class="eb">Talk to Mem</span></div>
+<div class="es"><span class="eic"><div class="disc" style="background:#E2EBE4"><svg class="ic" width="34" height="34"><use href="#i-check"/></svg></div></span><b>Nothing to finish</b><p>Every story you have told has its ending.</p></div>
+<div class="es"><span class="eic"><div class="disc" style="background:#E6ECEF"><svg class="ic" width="34" height="34" style="stroke:#5B6B73"><use href="#i-inbox"/></svg></div></span><b>Nothing shared with you yet</b><p>When someone shares a story, it waits here.</p></div>
+</div>
+</div>
+<div class="sec">
+<div class="sh">08 · Before and after, on two real screens</div>
+<h2>Same words, same positions · five touches of polish</h2>
+<p class="sn">Both frames are the screen as the app draws it in 0.7.52. Nothing moves. The boxes tell you what changes.</p>
+<div class="ba">
+<div>
+<div class="bacap">Notebook header · before (today)</div>
+<div class="frame">
+<div class="headrow"><div class="kick" style="color:#8A8377">3 sessions filed</div>
+<div class="inbox" style="background:#FFFDF8;border:1px solid rgba(26,23,20,.10)"><svg class="ic" width="22" height="22" style="stroke:#1A1714"><use href="#i-inbox"/></svg></div></div>
+<div class="fh1">Your life, as far as it is written</div>
+<div class="fsub">Where the record is thick and where it is thin, and what the next call will ask. The words themselves are in the Archive.</div>
+</div>
+</div>
+<div>
+<div class="bacap">Notebook header · after</div>
+<div class="frame">
+<div class="headrow"><div class="kick" style="color:#2F4A3F">3 sessions filed</div>
+<div class="inbox" style="background:#E2EBE4;box-shadow:0 3px 12px rgba(108,81,64,.045)"><svg class="ic" width="22" height="22"><use href="#i-inbox"/></svg><span class="badge">2</span></div></div>
+<div class="fh1">Your life, as far as it is written</div>
+<div class="fsub">Where the record is thick and where it is thin, and what the next call will ask. The words themselves are in the Archive.</div>
+</div>
+<div class="kv">changed: kicker → deep green · inbox door → deep soft ground, deep icon, soft shadow · waiting count → brass badge 17px</div>
+</div>
+</div>
+<div style="margin-top:22px">
+<div class="bacap">Story page buttons · before (today)</div>
+<div class="frame"><div class="fh1" style="font-size:22px;line-height:28px;margin:0">Chased Around the Table</div>
+<div class="btnrow"><span class="abtn">Talk Now</span><span class="abtn">Queue</span><span class="abtn">More</span><span class="abtn">Sources</span></div>
+<div class="fsub" style="margin-top:14px">Four equal paper buttons, text alone.</div></div>
+<div class="bacap" style="margin-top:14px">Story page buttons · after</div>
+<div class="frame"><div class="fh1" style="font-size:22px;line-height:28px;margin:0">Chased Around the Table</div>
+<div class="btnrow"><span class="abtn pri"><svg class="ic" style="stroke:#FFFDF8"><use href="#i-mic"/></svg>Talk Now</span><span class="abtn"><svg class="ic"><use href="#i-check"/></svg>Queue</span><span class="abtn"><svg class="ic"><use href="#i-more"/></svg>More</span><span class="abtn"><svg class="ic"><use href="#i-notebook"/></svg>Sources</span></div>
+<div class="fsub" style="margin-top:14px">One primary, each with its icon, the row unmoved.</div></div>
+<div class="kv">changed: Talk Now → the one filled deep-green button, mic icon · Queue · check · More · more-horizontal · Sources · notebook · every label still written out beside its icon</div>
+</div>
+</div>
+
+<div class="foot">Back to <a href="wireframes.html">all wireframes</a> · the tokens are read from <b>app/src/theme/</b> · palette 14 Nov 2026 (archive system), motion 14 Sep 2026, spacing and icon sizes 24 Sep 2026.</div>
+</div>
