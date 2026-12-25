@@ -1,0 +1,379 @@
+<!doctype html><meta charset=utf-8><title>Mem — the book (mockup)</title>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 24px 60px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
+p.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:90ch;margin:0 0 8px}
+p.lede b{color:#1A1714}
+p.small{font-size:13px;line-height:1.6;color:#6b5c48;max-width:96ch;margin:0 0 6px}
+p.small b{color:#1A1714}
+.sec{margin-top:46px}
+.sh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A8641F;font-weight:800;margin:0 0 3px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}
+.sn{font-size:13.5px;line-height:1.55;color:#4A443D;max-width:90ch;margin:0 0 18px}
+.sn b{color:#1A1714}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;align-items:flex-start}
+.cap{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 9px}
+.note{font-size:12px;line-height:1.55;color:#6b5c48;max-width:470px;margin:12px 0 0}
+.note b{color:#1A1714}
+.kv{font-size:12.5px;line-height:1.6;color:#4A443D;margin:16px 0 0;max-width:96ch;padding:12px 14px;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px}
+.kv b{color:#1A1714}
+.kv i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#7c6a50}
+
+/* ---------- the phone screen (the app's own look) ---------- */
+.frame{width:390px;height:844px;background:#F6F1E7;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(50,35,20,.2);position:relative;display:flex;flex-direction:column}
+.pad{padding:16px 20px 0;flex:1;overflow:hidden}
+.back{font-size:13px;color:#8A8377;font-weight:600;margin-bottom:8px}
+.h1{font-weight:700;font-size:29px;line-height:32px;letter-spacing:-.2px;margin:0 0 4px}
+.counter{font-size:13px;font-weight:700;color:#2F4A3F;line-height:1.4}
+.cnote{font-size:11px;color:#8A8377;margin:2px 0 0}
+.doors{margin:10px 0 0}
+.door{display:flex;align-items:center;gap:8px;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:8px 12px;margin-bottom:5px}
+.dname{font-size:12.5px;font-weight:700;color:#1A1714;white-space:nowrap}
+.dsize{flex:1;text-align:right;font-size:10.5px;line-height:1.35;color:#8A8377;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.arr{color:#8A8377;font-size:14px;line-height:1}
+.section{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#8A8377;margin:8px 0 6px;text-transform:uppercase}
+.segrow{display:flex;gap:6px}
+.seg{flex:1;text-align:center;border:1px solid #E4DCCE;border-radius:10px;padding:7px 2px;font-size:11.5px;font-weight:700;color:#4A443D;background:#FFFDF8}
+.seg.on{background:#E2EBE4;border-color:#B9D3C5;color:#2F4A3F}
+.card{display:flex;gap:10px;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:12px;padding:8px 12px;margin-bottom:5px;align-items:flex-start}
+.card.off{opacity:.52}
+.card .txt{flex:1;min-width:0}
+.tick{width:24px;height:24px;border-radius:12px;border:1.5px solid #CFC2B0;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:transparent}
+.card.on .tick{background:#2F4A3F;border-color:#2F4A3F;color:#FFFDF8}
+.ctitle{font-weight:700;font-size:15px;line-height:1.28;margin:0 0 2px}
+.cmeta{font-size:11.5px;color:#8A8377;margin:0 0 3px}
+.cgist{font-size:12.5px;line-height:1.45;color:#4A443D;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-block;font-size:10.5px;background:#EFE8DA;border-radius:999px;padding:2px 7px;color:#4A443D;margin:5px 4px 0 0}
+.chip.yr{background:#F6E9D8;color:#A8641F;font-weight:700}
+.footbtn{padding:12px 20px 18px;background:#F6F1E7;border-top:1px solid #E9E1D3}
+.btn{display:block;text-align:center;background:#2F4A3F;color:#FFFDF8;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.btnline{font-size:11px;color:#8A8377;text-align:center;margin:7px 0 0}
+
+/* ---------- the printed page, A5 at 3.176 px a millimetre (470 x 667) ---------- */
+.page{width:470px;height:667px;background:#F6F1E7;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(50,35,20,.2);font-family:Georgia,"Times New Roman",serif;color:#1A1714}
+.page .in{position:absolute;top:57px;bottom:64px;display:flex;flex-direction:column;overflow:hidden}
+.page .in>*{flex:none}
+.page.recto .in{left:57px;right:48px}
+.page.verso .in{left:48px;right:57px}
+.rhead{position:absolute;top:27px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8A8377;font-weight:600}
+.page.recto .rhead{right:48px}
+.page.verso .rhead{left:48px}
+.folio{position:absolute;bottom:27px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;color:#8A8377}
+.page.recto .folio{right:48px}
+.page.verso .folio{left:48px}
+.eyebrow{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8A8377;font-weight:600;margin:0 0 10px}
+.btitle{font-size:24px;line-height:1.16;letter-spacing:-.1px;margin:0 0 9px;font-weight:400}
+.bsum{font-style:italic;font-size:14px;line-height:20.2px;margin:0 0 15px}
+.bbody{font-size:14px;line-height:20.2px;margin:0}
+.bbody p{margin:0}
+.bhead{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8A8377;font-weight:600;margin:0 0 7px}
+.attr{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px;line-height:1.5;color:#4A443D;margin:0 0 20px}
+.bfoot{margin-top:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;line-height:1.6;color:#8A8377}
+.crow{display:flex;align-items:baseline;margin-bottom:3px}
+.crow.ch{margin-top:17px}
+.crow.ch:first-child{margin-top:0}
+.cch{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;letter-spacing:.16em;color:#8A8377;font-weight:700}
+.ct{font-size:12.9px;line-height:18px}
+.cdots{flex:1;border-bottom:1.5px dotted #B7B0A6;margin:0 7px;transform:translateY(-3px)}
+.cyr{width:38px;text-align:right;font-size:11.5px;color:#4A443D}
+.cpg{width:30px;text-align:right;font-size:12.5px}
+.plate{width:357px;height:476px;background:repeating-linear-gradient(45deg,#E7DECF,#E7DECF 9px,#F2EBDE 9px,#F2EBDE 18px);border:1px solid #E4DCCE;display:flex;align-items:center;justify-content:center;text-align:center;color:#8A8377;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px;line-height:1.6}
+
+/* ---------- cover ---------- */
+.coverwrap{display:flex;align-items:flex-start;box-shadow:0 10px 30px rgba(50,35,20,.2)}
+.cv{width:470px;height:667px;background:#F6F1E7;position:relative;overflow:hidden}
+.spine{width:19px;height:667px;background:#EFE9DC;border-left:1px solid #E3DCCD;border-right:1px solid #DED6C5;position:relative}
+.spt{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10.5px;letter-spacing:.14em;color:#1A1714;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.cvtitle{position:absolute;left:40px;right:40px;top:150px;text-align:center;font-family:Georgia,serif;font-size:36px;line-height:1.2;letter-spacing:-.2px}
+.cvsub{position:absolute;left:40px;right:40px;top:214px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8A8377;font-weight:600}
+.cvmark{position:absolute;left:0;right:0;bottom:70px;text-align:center}
+.cvmark svg{width:56px;height:56px;display:inline-block}
+.cvback{position:absolute;left:40px;top:64px;font-family:Georgia,serif;font-size:13px;color:#1A1714}
+.cvbackmark{position:absolute;left:40px;bottom:70px}
+.cvbackmark svg{width:40px;height:40px;display:block}
+svg.mark{display:inline-block}
+
+/* ---------- the numbers ---------- */
+.panel{background:#FFFDF8;border:1px solid #E4DCCE;border-radius:18px;padding:18px 20px;max-width:1060px}
+table.num{width:100%;border-collapse:collapse;font-size:13px}
+table.num th{text-align:right;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A8377;padding:0 8px 8px;font-weight:800;border-bottom:1px solid #E4DCCE;white-space:nowrap}
+table.num th:first-child{text-align:left}
+table.num td{text-align:right;padding:9px 8px;border-bottom:1px solid #EFE9DC;font-variant-numeric:tabular-nums}
+table.num td:first-child{text-align:left;font-weight:700}
+table.num td.pr{color:#2F4A3F;font-weight:700}
+.arith{font-size:12.5px;color:#4A443D;margin:14px 0 0}
+.arith b{color:#1A1714}
+.foot{margin-top:44px;font-size:12.5px;color:#6b5c48;border-top:1px solid #CFC2B0;padding-top:16px}
+.foot a{color:#2F4A3F;font-weight:700}
+</style>
+<div class="wrap">
+<h1>Mem — the book (mockup)</h1>
+<p class="lede"><b>The printed archive, drawn to <i>BOOK-SPEC.md</i> (plan 10 task 1, P1-179).</b> One screen and four kinds of printed page, in the app's own palette and type: bone paper <b>#F6F1E7</b>, ink <b>#1A1714</b>, brass <b>#A8641F</b>, muted <b>#8A8377</b>, deep green <b>#2F4A3F</b>. Georgia stands in on screen for the book's Noto Serif, and the system sans for Public Sans. Every story, name, word count, date and price below was read from the record, read-only, 25 December 2026.</p>
+<p class="small">Pages are drawn at A5 (148 × 210 mm) on a 470 × 667 pixel page: 3.176 px a millimetre, so 12.5 pt body reads at 14 px on an 18 pt line, a title at 22 pt and the small lines at 9.5 pt. The counter and the price come from the spec's page model: a story's text pages = ceil((retelling words + 60) ÷ 220) at normal type (140 at large print), one plate page a photo, one page another voice, one divider a chapter, four pages of front matter (five with a dedication), one page of back matter; the content is rounded up to an even number, never under 24 pages; the price is HK$95 cover and binding plus HK$1.80 a charged page.</p>
+
+<!-- ============ 1. SELECT ============ -->
+<div class="sec">
+<div class="sh">1 · The screen</div>
+<h2>Select stories</h2>
+<p class="sn">The Archive's second door (<b>Build a printed book</b>) and the row in Settings under <b>The book</b> both open this screen. Four ways in, one style for the whole book, the story list with a tick on every card, and one line that always answers the same question: how many stories, how many pages, what price. The six ticked here are Face-Plant on Friday Night, A Drunken Call to Sheryl, A Four-Hour Dinner at Noi, Lunch with Mike and Kevin, Chased Around the Table and Quitting Axiom for an AI Startup: 21 content pages, charged as 24 because 24 is the smallest book a hardback can hold.</p>
+<div class="row">
+  <div class="cell">
+    <div class="cap">1 · Archive › Build a book — the select screen (390 × 844)</div>
+    <div class="frame">
+      <div class="pad">
+        <div class="back">‹ Archive</div>
+        <div class="h1">Build a book</div>
+        <div class="counter">6 stories · 24 pages (the smallest book) · HK$138.20</div>
+        <div class="cnote">Estimate: cover and binding 95.00 · 24 pages at 1.80 = 43.20</div>
+        <div class="doors">
+          <div class="door"><span class="dname">By chapter</span><span class="dsize">4 chapters · 23 stories</span><span class="arr">›</span></div>
+          <div class="door"><span class="dname">By year band</span><span class="dsize">from 1990 to 2000 · 5 stories</span><span class="arr">›</span></div>
+          <div class="door"><span class="dname">By person</span><span class="dsize">mom 6 · dad 4 · sister 4</span><span class="arr">›</span></div>
+          <div class="door"><span class="dname">By arc</span><span class="dsize">1 arc · 2 stories, told as one piece</span><span class="arr">›</span></div>
+        </div>
+        <div class="section">How stories read · one style for the whole book</div>
+        <div class="segrow"><div class="seg on">As I said it</div><div class="seg">Spoken retelling</div><div class="seg">As Mem tells it</div></div>
+        <div class="section">Told, newest first · 6 picked</div>
+<div class="card on"><div class="txt"><div class="ctitle">Face-Plant on Friday Night</div><div class="cmeta">2026 · HKIS</div><div class="cgist">After the HKIS alumni basketball game, pizza, shisha and drinks with Joe and Arthur, he blacked out leaving Fellow and face-planted on the concrete, bloodying his face while Joe worried.</div><span class="chip">Arthur</span><span class="chip">Joe</span></div><div class="tick">✓</div></div>
+<div class="card on"><div class="txt"><div class="ctitle">A Drunken Call to Sheryl</div><div class="cmeta">2026</div><div class="cgist">After getting home frightened and drunk, he bought more beers at 7-Eleven, sat on his balcony in a haze, then unblocked Sheryl and told her to come over.</div><span class="chip">Sheryl</span></div><div class="tick">✓</div></div>
+<div class="card on"><div class="txt"><div class="ctitle">A Four-Hour Dinner at Noi</div><div class="cmeta">No year</div><div class="cgist">He loved his first dinner at Noi in the Four Seasons: drinks and amuse-bouche in the lounge, then a Japanese-Italian omakase at the chef's counter, and petit fours back in the lounge — a relaxing four or five hours.</div><span class="chip yr">Without a year ›</span></div><div class="tick">✓</div></div>
+<div class="card off"><div class="txt"><div class="ctitle">Dropped a Deuce Behind the Couch</div><div class="cmeta">1990</div><div class="cgist">Left to his own devices as a toddler, he dropped his diaper behind the couch and left a mess on the floor for his mom to clean up.</div><span class="chip">mom</span></div><div class="tick">✓</div></div>
+      </div>
+      <div class="footbtn"><div class="btn">Build book</div><div class="btnline">Your picks are kept as a draft. Nothing is ordered yet.</div></div>
+    </div>
+    <div class="note"><b>The tick is the state, not a second control</b> — the whole card is the target. A ticked card is at full strength, an unticked one quietened. Each way in only ever adds; any story can be unticked by hand. The list runs newest told first; the fourth card (Dropped a Deuce Behind the Couch, unticked) sits at the fold and the list scrolls on to the other three ticked stories.</div>
+  </div>
+  <div class="cell">
+    <div class="cap">what the screen says and why</div>
+    <div class="kv" style="margin-top:0;max-width:520px">
+      <b>The counter</b> — always three numbers: stories, pages, price.<br>
+      <i>6 stories · 24 pages (the smallest book) · HK$138.20</i><br>
+      At zero it reads <b>No stories picked yet</b> and the button is disabled. Past 200 pages it reads <b>Over 200 pages: this will be two volumes</b> and the price is two books.
+    </div>
+    <div class="kv" style="max-width:520px">
+      <b>The ways in</b> — the sizes are the record's own: chapters Childhood 1987–1999 (4), Adolescence 2000–2005 (10), Law school 2009–2011 (3), Adulthood 2012–2026 (4); University 2006–2008 holds no story, so it is not offered. People are the individuals the Contacts screen shows (mom 6, dad 4, sister 4), never the role words. A year band ticks both ends and never an undated story; two of the record's 23 cards carry no year, and an undated card carries its own <b>Without a year</b> chip so it can be placed by hand.
+    </div>
+    <div class="kv" style="max-width:520px">
+      <b>How stories read</b> — As I said it (A) is the default: his own words cleaned. Spoken retelling (B) and As Mem tells it (C) are offered beside it. The style changes the pages and the price: the same ten stories are 21 text pages at A, 20 at B and 19 at C.
+    </div>
+    <div class="kv" style="max-width:520px">
+      <b>The draft</b> — every tick and option is written to one draft row for the owner: story ids, the style, large print, the owner's own title and dedication. Never a copy of any story's text. Coming back restores the ticks, the options and the counter. Nothing is sent to anyone; a draft is not a share.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 2. CONTENTS ============ -->
+<div class="sec">
+<div class="sh">2 · The printed page</div>
+<h2>Contents</h2>
+<p class="sn">Page 3 of the book the spec's worked example builds: the ten stories at <b>As I said it</b>, normal type, by chapter — 32 content pages, charged as 32, <b>HK$152.60</b>. Thirteen entries (three chapters and ten stories) fit on one page; twenty-four is the page's limit. Chapter names in letter-spaced sans with their years, stories in serif with the year at the right margin and the page number, joined by dot leaders. A Four-Hour Dinner at Noi has no year and was placed in Adulthood by hand, so its year line is printed empty.</p>
+<div class="row">
+  <div class="cell">
+    <div class="cap">Contents — page 3 (right-hand page)</div>
+    <div class="page recto">
+      <div class="rhead">Contents</div>
+      <div class="in">
+<div class="crow"><span class="cch">ADOLESCENCE</span><span class="cdots"></span><span class="cyr">2000 to 2005</span><span class="cpg">5</span></div>
+<div class="crow"><span class="ct">Chased Around the Table</span><span class="cdots"></span><span class="cyr">2000</span><span class="cpg">6</span></div>
+<div class="crow"><span class="ct">An Alley-Oop That Made the Team</span><span class="cdots"></span><span class="cyr">2002</span><span class="cpg">9</span></div>
+<div class="crow"><span class="ct">Bloody Nose at Milton</span><span class="cdots"></span><span class="cyr">2002</span><span class="cpg">11</span></div>
+<div class="crow"><span class="ct">Guarding a Six-Six Shooting Guard</span><span class="cdots"></span><span class="cyr">2002</span><span class="cpg">13</span></div>
+<div class="crow"><span class="ct">Sent to Boarding School</span><span class="cdots"></span><span class="cyr">2002</span><span class="cpg">15</span></div>
+<div class="crow"><span class="ct">Rooming with Gonsu at Brandeis</span><span class="cdots"></span><span class="cyr">2005</span><span class="cpg">17</span></div>
+<div class="crow"><span class="cch">LAW SCHOOL</span><span class="cdots"></span><span class="cyr">2009 to 2011</span><span class="cpg">19</span></div>
+<div class="crow"><span class="ct">Six Years With the Dancer from Hong Kong</span><span class="cdots"></span><span class="cyr">2009</span><span class="cpg">20</span></div>
+<div class="crow"><span class="ct">Law School by Default</span><span class="cdots"></span><span class="cyr">2009</span><span class="cpg">22</span></div>
+<div class="crow"><span class="cch">ADULTHOOD</span><span class="cdots"></span><span class="cyr">2012 to 2026</span><span class="cpg">24</span></div>
+<div class="crow"><span class="ct">Face-Plant on Friday Night</span><span class="cdots"></span><span class="cyr">2026</span><span class="cpg">25</span></div>
+<div class="crow"><span class="ct">A Four-Hour Dinner at Noi</span><span class="cdots"></span><span class="cyr"></span><span class="cpg">30</span></div>
+      </div>
+      <div class="folio">3</div>
+    </div>
+    <div class="note"><b>Order by chapter</b> (the default): the archive's chapters in age order, inside a chapter by year, then by the date told. Timeline and As told are the other two structures; neither has dividers. An undated story left unplaced prints at the end under its own divider, <b>Without a year</b>, which counts as one more page.</div>
+  </div>
+  <div class="cell">
+    <div class="cap">what is on the page</div>
+    <div class="kv" style="margin-top:0;max-width:600px">
+      <b>Front matter</b> (pages 1–4): half-title, title page (the title, <i>The stories of David Wu</i>, the year, the mark), contents, About this book. A dedication is one more page and the counter shows it.
+    </div>
+    <div class="kv" style="max-width:600px">
+      <b>Chapter dividers</b> (pages 5, 19, 24): one page each, the name, the years, the count; otherwise blank on paper ground, and it opens on a fresh page even if the last story stopped halfway down one.
+    </div>
+    <div class="kv" style="max-width:600px">
+      <b>Arcs</b> — a story that has chapters (the record has one: <i>Five Days at a Boston Friend's House</i> with <i>Six Years With the Dancer from Hong Kong</i> under it) prints as one piece, the chapters listed indented under the parent, and is never split across two chapters of the book.
+    </div>
+    <div class="kv" style="max-width:600px">
+      <b>Back matter</b> (page 32): one page, <b>Where the recordings are</b>. Nothing else — no index, no list of dates.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 3. STORY SPREAD ============ -->
+<div class="sec">
+<div class="sh">3 · The printed page</div>
+<h2>The story spread — Face-Plant on Friday Night</h2>
+<p class="sn">Pages 25 and 26 of the same ten-story book. Page 25 opens the story: the year and place, the title exactly as the record has it, the short summary in italic serif, then the retelling — As I said it, his own words, 294 words over two pages. Page 26 carries the rest and, at the foot, the two quiet lines every story ends with: the day it was told and the people it names. No chips, no icons, no play time, no app controls.</p>
+<div class="row">
+  <div class="cell">
+    <div class="cap">Page 25 — the opening (a right-hand page: no running head, no folio)</div>
+    <div class="page recto">
+      <div class="in">
+        <div class="eyebrow">2026 · HKIS</div>
+        <div class="btitle">Face-Plant on Friday Night</div>
+        <div class="bsum">After the HKIS alumni basketball game, pizza, shisha and drinks with Joe and Arthur, he blacked out leaving Fellow and face-planted on the concrete, bloodying his face while Joe worried.</div>
+        <div class="bbody"><p>So I'll start by saying, yeah, okay, so on Friday there was the HKIS alumni holiday basketball game. So I went with Joe and Arthur, one of Joe's friends, and that was fun. We played got some pizza, and afterwards and then Joe and Arthur and I went to Moonkok for shisha, and that's when the night took a turn for the dark side. We had a bunch of drinks at the shisha place and shisha, of course. But probably we only had probably only had 4 drinks there. Maybe 4 or 5 drinks there. And then we went to a bar called Fellow. And had a few more drinks there. It was fine. I don't think I was very drunk at that point. But then at some point at Fellow, we had Arthur went and got bought these hangover pills 'cause he was very afraid of getting hangover. So I had those as well, and we kept, I think we had maybe 3, 4 drinks there tops, but I guess I started blacking out, maybe. I was quite drunk. I don't really remember that much. And then apparently at some point we were leaving.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="cap">Page 26 — the continuation (its back: running head and folio on the left)</div>
+    <div class="page verso">
+      <div class="rhead">Adulthood</div>
+      <div class="in">
+        <div class="bbody"><p>We were walking out, and this is where I just don't really remember much. I vaguely remember kind of losing balance and falling, but apparently I just face-planted. I just went down like a bag of bricks and ended up smashing my face on the concrete street. It was quite bad. I could share a picture with you later. But yeah, after that Joe was quite worried. I mean, my face did look quite fucked up. It was pretty bloody. So I ended up going home. So yeah, that was that's how Friday night got off to a start.</p></div>
+        <div class="bfoot">Told on 30 November 2026.<br>People: Arthur, Joe.</div>
+      </div>
+      <div class="folio">26</div>
+    </div>
+  </div>
+</div>
+<p class="note" style="max-width:96ch">Shown side by side for review. In the printed book page 25 is a right-hand page and page 26 its back, so the running head (<b>ADULTHOOD</b>, the chapter) and the folio sit on the left of 26. Running head on the left-hand page is the chapter, on the right-hand page the book's title; the first page of a story carries neither, though its number is not lost — the contents uses it.</p>
+
+<div class="row" style="margin-top:30px">
+  <div class="cell">
+    <div class="cap">Page 28 — a photo plate (plate 1 of 2)</div>
+    <div class="page verso">
+      <div class="rhead">Adulthood</div>
+      <div class="in">
+        <div class="plate">the record's photograph<br>3840 × 5120 px · portrait<br>prints 112.5 × 150 mm at 300 dpi</div>
+      </div>
+      <div class="folio">28</div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="cap">the photo rule</div>
+    <div class="kv" style="margin-top:0;max-width:600px">
+      Each photograph hangs on its story by the same rule the card uses (today two photos, both on this story). It prints on a <b>plate page of its own</b> after the story's text and after any other voice's page, left-aligned to the text block, at the largest size that fits the 150 mm text block and holds 250 dpi. A 115 mm wide plate needs 1,358 px; this portrait photo is 3,840 × 5,120 px, so it prints 112.5 × 150 mm and holds 600 dpi or better. Nothing is cropped and nothing is upscaled.
+    </div>
+    <div class="kv" style="max-width:600px">
+      <b>Captions</b> — the record has no caption on either photo, and a photo with no caption and no date prints nothing. With a caption, the book prints it; with none and a <i>taken_at</i> date, the year alone. The book never invents a caption.
+    </div>
+    <div class="kv" style="max-width:600px">
+      <b>What is not printed</b> — the raw transcript, the word-level tokens and the uncleaned verbatim. A is already the normalised verbatim; the raw form is one of David's questions.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 4. PERSPECTIVES ============ -->
+<div class="sec">
+<div class="sh">4 · The printed page</div>
+<h2>Also told by Desy — page 27</h2>
+<p class="sn">Another voice prints as its own attributed page, beside the story: after the owner's text and before the photo plates. Her own words, in her own first person, never folded into his text and never given a summary of its own. The heading is letter-spaced sans; the attribution line carries her name, the day and the length of her recording; then her account in 14 px serif on the same 20.2 px line as the story.</p>
+<div class="row">
+  <div class="cell">
+    <div class="cap">Page 27 — the other voice page</div>
+    <div class="page recto">
+      <div class="rhead">The stories of David Wu</div>
+      <div class="in">
+        <div class="bhead">Also told by Desy</div>
+        <div class="attr">Desy recorded this account on 23 December 2026, 0:47.</div>
+        <div class="bbody"><p>Yeah, so this night was pretty crazy. Um. We don't really know what happened to him. He just kind of, like, passed out and fell over. It was super scary. But, um, yeah, we were at Fello, having drinks, uh, after the basketball game, and everything seemed fine. Uh, and then we were actually just walking out on our way to leave, and I turned was looking away, and then, you know, I turned to look back and he had, uh. Just fallen down and. Yeah, uh, we picked him up and he just had, like, scrape all over.</p></div>
+      </div>
+      <div class="folio">27</div>
+    </div>
+    <div class="note">Drawn from the record's stored text (506 characters, 0:47, recorded 23 December 2026); the printed page uses her normalised A rendering, as the spec says.</div>
+  </div>
+  <div class="cell">
+    <div class="cap">the rule</div>
+    <div class="kv" style="margin-top:0;max-width:560px">
+      <b>Whose consent allows it</b> — a perspective exists only because the owner shared that story to that person and they answered. At build time the book checks the grant: the page prints only while a grant from the owner to that author on that story is live. No new consent form, no second question.
+    </div>
+    <div class="kv" style="max-width:560px">
+      <b>Pronouns</b> — none are needed and none are used for the author: the heading and the attribution carry the name, and their text speaks as "I". Where the owner's own story names them, the name is printed, never a guessed pronoun (no user on the record has a gender set).
+    </div>
+    <div class="kv" style="max-width:560px">
+      <b>A withdrawn share</b> — the page is absent and the page budget loses its page; the owner's own story still prints, because the card was always his. On today's record Desy's grant on Face-Plant was withdrawn on 23 December, so a book built today would print 31 content pages, charge 32, and still read HK$152.60 — the card stays, the recording does not. What she recorded of her own stays hers and stays in the archive.
+    </div>
+    <div class="kv" style="max-width:560px">
+      <b>A question for David</b> — whether the author should be asked again before their words appear in print, and whether the preview carries a per-perspective tick (default on while the grant is live). The spec proposes the tick and the live-grant rule.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 5. COVER ============ -->
+<div class="sec">
+<div class="sh">5 · The printed case</div>
+<h2>The cover — back, spine, front</h2>
+<p class="sn">Type-only, ink on bone paper: the front carries the title in the upper third, <b>The stories of David Wu</b> beneath it, the mark at the foot; the spine carries the title and the name; the back carries the title line and the mark, nothing more. The title is the owner's own, typed on the select screen — <i>As I Said It</i> is an example, not a default. A cover photograph is a decision for David, because a photograph on the cover is a statement about the whole book.</p>
+<div class="row">
+  <div class="cell">
+    <div class="cap">the cover, laid flat: back · spine (6 mm) · front</div>
+    <div class="coverwrap">
+      <div class="cv">
+        <div class="cvback">As I Said It</div>
+        <div class="cvbackmark"><svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><line x1="0" y1="24.9" x2="108" y2="24.9" stroke="#8A8377" stroke-width="1.2" opacity="0.45"/><line x1="0" y1="81.4" x2="108" y2="81.4" stroke="#8A8377" stroke-width="1.2" opacity="0.45"/><path d="M 11.00 50.08 C 11.33 49.73 12.30 49.27 12.95 47.98 C 13.61 46.68 14.26 43.84 14.91 42.31 C 15.56 40.78 16.21 39.58 16.86 38.80 C 17.52 38.02 18.17 37.75 18.82 37.62 C 19.47 37.49 20.12 37.63 20.77 38.04 C 21.43 38.44 22.08 38.69 22.73 40.05 C 23.38 41.42 24.03 43.94 24.68 46.22 C 25.33 48.51 25.99 51.24 26.64 53.77 C 27.29 56.30 27.94 59.09 28.59 61.40 C 29.24 63.72 29.89 66.29 30.55 67.67 C 31.20 69.05 31.85 69.24 32.50 69.70 C 33.15 70.15 33.80 70.27 34.46 70.39 C 35.11 70.51 35.76 70.52 36.41 70.40 C 37.06 70.28 37.71 70.18 38.36 69.69 C 39.02 69.21 39.67 69.11 40.32 67.52 C 40.97 65.92 41.62 62.47 42.27 60.11 C 42.92 57.74 43.58 55.88 44.23 53.33 C 44.88 50.78 45.53 47.08 46.18 44.84 C 46.83 42.59 47.48 41.00 48.14 39.86 C 48.79 38.72 49.44 38.37 50.09 38.01 C 50.74 37.64 51.39 37.48 52.05 37.67 C 52.70 37.86 53.35 38.26 54.00 39.14 C 54.65 40.03 55.30 41.10 55.95 43.00 C 56.61 44.89 57.26 48.49 57.91 50.50 C 58.56 52.52 59.21 53.43 59.86 55.10 C 60.51 56.77 61.17 59.92 61.82 60.53 C 62.47 61.14 63.12 59.65 63.77 58.76 C 64.42 57.87 65.08 56.44 65.73 55.20 C 66.38 53.96 67.03 52.54 67.68 51.32 C 68.33 50.10 68.98 48.79 69.64 47.90 C 70.29 47.01 70.94 46.22 71.59 45.96 C 72.24 45.71 72.89 45.95 73.54 46.37 C 74.20 46.79 74.85 47.74 75.50 48.50 C 76.15 49.26 76.80 50.15 77.45 50.93 C 78.11 51.70 78.76 52.55 79.41 53.13 C 80.06 53.72 80.71 54.13 81.36 54.45 C 82.01 54.76 82.67 54.91 83.32 55.02 C 83.97 55.13 84.62 55.12 85.27 55.11 C 85.92 55.09 86.57 55.02 87.23 54.93 C 87.88 54.84 88.53 54.71 89.18 54.56 C 89.83 54.40 90.48 54.21 91.14 54.01 C 91.79 53.80 92.44 53.55 93.09 53.34 C 93.74 53.12 94.39 52.83 95.05 52.71 C 95.70 52.58 96.67 52.61 97.00 52.59" fill="none" stroke="#1A1714" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="spine"><div class="spt">As I Said It · David Wu</div></div>
+      <div class="cv">
+        <div class="cvtitle">As I Said It</div>
+        <div class="cvsub">The stories of David Wu</div>
+        <div class="cvmark"><svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><line x1="0" y1="24.9" x2="108" y2="24.9" stroke="#8A8377" stroke-width="1.2" opacity="0.45"/><line x1="0" y1="81.4" x2="108" y2="81.4" stroke="#8A8377" stroke-width="1.2" opacity="0.45"/><path d="M 11.00 50.08 C 11.33 49.73 12.30 49.27 12.95 47.98 C 13.61 46.68 14.26 43.84 14.91 42.31 C 15.56 40.78 16.21 39.58 16.86 38.80 C 17.52 38.02 18.17 37.75 18.82 37.62 C 19.47 37.49 20.12 37.63 20.77 38.04 C 21.43 38.44 22.08 38.69 22.73 40.05 C 23.38 41.42 24.03 43.94 24.68 46.22 C 25.33 48.51 25.99 51.24 26.64 53.77 C 27.29 56.30 27.94 59.09 28.59 61.40 C 29.24 63.72 29.89 66.29 30.55 67.67 C 31.20 69.05 31.85 69.24 32.50 69.70 C 33.15 70.15 33.80 70.27 34.46 70.39 C 35.11 70.51 35.76 70.52 36.41 70.40 C 37.06 70.28 37.71 70.18 38.36 69.69 C 39.02 69.21 39.67 69.11 40.32 67.52 C 40.97 65.92 41.62 62.47 42.27 60.11 C 42.92 57.74 43.58 55.88 44.23 53.33 C 44.88 50.78 45.53 47.08 46.18 44.84 C 46.83 42.59 47.48 41.00 48.14 39.86 C 48.79 38.72 49.44 38.37 50.09 38.01 C 50.74 37.64 51.39 37.48 52.05 37.67 C 52.70 37.86 53.35 38.26 54.00 39.14 C 54.65 40.03 55.30 41.10 55.95 43.00 C 56.61 44.89 57.26 48.49 57.91 50.50 C 58.56 52.52 59.21 53.43 59.86 55.10 C 60.51 56.77 61.17 59.92 61.82 60.53 C 62.47 61.14 63.12 59.65 63.77 58.76 C 64.42 57.87 65.08 56.44 65.73 55.20 C 66.38 53.96 67.03 52.54 67.68 51.32 C 68.33 50.10 68.98 48.79 69.64 47.90 C 70.29 47.01 70.94 46.22 71.59 45.96 C 72.24 45.71 72.89 45.95 73.54 46.37 C 74.20 46.79 74.85 47.74 75.50 48.50 C 76.15 49.26 76.80 50.15 77.45 50.93 C 78.11 51.70 78.76 52.55 79.41 53.13 C 80.06 53.72 80.71 54.13 81.36 54.45 C 82.01 54.76 82.67 54.91 83.32 55.02 C 83.97 55.13 84.62 55.12 85.27 55.11 C 85.92 55.09 86.57 55.02 87.23 54.93 C 87.88 54.84 88.53 54.71 89.18 54.56 C 89.83 54.40 90.48 54.21 91.14 54.01 C 91.79 53.80 92.44 53.55 93.09 53.34 C 93.74 53.12 94.39 52.83 95.05 52.71 C 95.70 52.58 96.67 52.61 97.00 52.59" fill="none" stroke="#1A1714" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="note">Spine width for the artwork = max(6 mm, leaves × 0.12 mm) on 120 gsm uncoated: this 32-page book is 16 leaves, 1.9 mm, so 6 mm. The cover file is built on the printer's own template at 148 + spine + 148 mm with 3 mm bleed and 80 mm turn-ins for the case.</div>
+  </div>
+  <div class="cell">
+    <div class="cap">the mark, in ink on bone paper</div>
+    <div class="kv" style="margin-top:0;max-width:420px">
+      The brand's one-stroke mark in ink <b>#1A1714</b> on bone paper — no gold on paper, no ink on near-black; brass is reserved for one accent at most on an interior page and never behind body text.
+    </div>
+    <div class="kv" style="max-width:420px">
+      <b>Inside</b> the paper is the ground: interior pages carry no background ink except the photo plates and the divider's type. The cover is a printed case, so its bone ground is printed.
+    </div>
+    <div class="kv" style="max-width:420px">
+      <b>Type in print</b> — Noto Serif for story text and titles, Public Sans for labels and small lines (static instances only; Georgia is the app's screen stand-in and is not embedded in the PDF). CJK falls to Noto Serif TC / Noto Sans TC for the record's Chinese place names.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 6. NUMBERS ============ -->
+<div class="sec">
+<div class="sh">6 · The arithmetic</div>
+<h2>The numbers on this page</h2>
+<p class="sn">Both rows are the spec's own page model, applied to the record's word counts at 25 December 2026. The page budget is a sum of named parts a person can check by hand.</p>
+<div class="panel">
+<table class="num">
+<tr><th>Selection</th><th>Front</th><th>Dividers</th><th>Text</th><th>Photos</th><th>Voices</th><th>Back</th><th>Content</th><th>Charged</th><th>Price</th></tr>
+<tr><td>The select screen · 6 stories · A, normal</td><td>4</td><td>3</td><td>10</td><td>2</td><td>1</td><td>1</td><td>21</td><td>24 <span style="font-weight:400;color:#8A8377">(floor)</span></td><td class="pr">HK$138.20</td></tr>
+<tr><td>The contents page · 10 stories · A, normal</td><td>4</td><td>3</td><td>21</td><td>2</td><td>1</td><td>1</td><td>32</td><td>32</td><td class="pr">HK$152.60</td></tr>
+</table>
+<p class="arith"><b>The estimate as the preview prints it:</b> "Cover and binding 95.00 · 32 pages at 1.80 = 57.60 · Total HK$152.60". It is called an estimate wherever it appears, because the vendor is not signed. Shipping, tax and duty are not included; checkout is not built. <b>The floor:</b> one story of 164 words comes to 8 content pages and is charged as 24 — HK$138.20. <b>The ceiling:</b> past 200 pages the counter says the book is two volumes and the price is two books.</p>
+</div>
+</div>
+
+<div class="foot">Back to <a href="wireframes.html">all wireframes</a> · drawn to BOOK-SPEC.md (plan 10 task 1, P1-179) · the record was read, not written: 23 cards, 24 titled units with the newest episode, 2 photos, 1 perspective · 25 December 2026.</div>
+</div>
+<script>
+(function(){
+  var out=[];
+  document.querySelectorAll('.page').forEach(function(p,i){
+    var inn=p.querySelector('.in'); if(!inn) return;
+    var badge='';
+    inn.querySelectorAll('*').forEach(function(el){ if(el.scrollHeight>el.clientHeight+1 && el.clientHeight>0) badge+=' child+'+ (el.scrollHeight-el.clientHeight); });
+    var tot=0, hs=[]; for(var k=0;k<inn.children.length;k++){var c=inn.children[k]; tot+=c.offsetHeight; hs.push(c.tagName+'.'+(c.className||'')+'='+c.offsetHeight);} out.push('page '+(i+1)+((p.classList.contains('recto'))?' recto':' verso')+': in '+inn.clientHeight+' scroll '+inn.scrollHeight+' children '+tot+' ['+hs.join(' ')+']'+(inn.scrollHeight>inn.clientHeight+1?' OVERFLOW':'')+badge);
+  });
+  document.querySelectorAll('.coverwrap .cv').forEach(function(c,i){ out.push('cover '+i+': '+c.scrollHeight+(c.scrollHeight>667+1?' OVERFLOW':' ok')); });
+  var pad=document.querySelector('.frame .pad'); if(pad){ out.push('phone pad '+pad.clientHeight+' scroll '+pad.scrollHeight); var cs=pad.querySelectorAll('.card'); for(var q=0;q<cs.length;q++){ out.push('card'+q+' top '+Math.round(cs[q].offsetTop)+' h '+cs[q].offsetHeight); } pad.querySelectorAll('.door').forEach(function(d,r){ out.push('door '+r+' top '+Math.round(d.offsetTop)+' h '+d.offsetHeight); }); pad.querySelectorAll('.section,.segrow,.h1,.counter,.cnote,.back').forEach(function(d,r){ out.push(d.className+' top '+Math.round(d.offsetTop)+' h '+d.offsetHeight); }); }
+  document.querySelectorAll('.dsize').forEach(function(e,i){ if(e.scrollWidth>e.clientWidth+1) out.push('dsize '+i+' ellipsis: '+e.textContent); });
+  out.push('doc width '+document.documentElement.scrollWidth+' height '+document.documentElement.scrollHeight);
+  var pre=document.createElement('pre'); pre.id='audit'; pre.style.display='none'; pre.textContent=out.join('\n'); document.body.appendChild(pre);
+})();
+</script>
