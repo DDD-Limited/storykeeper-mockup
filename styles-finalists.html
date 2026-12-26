@@ -19,8 +19,8 @@ section.style{margin:44px 0 4px}
 /* ---- the four palettes as variables ---- */
 .current{--bg:#F6F1E7;--surf:#FFFDF8;--ink:#1A1714;--ink2:#4A443D;--ink3:#8A8377;--accent:#2F4A3F;--accent2:#A8641F;--line:#E4DCCE;--chipbg:#EFE8DA;--chipink:#4A443D;--chipb:none;--btnink:#FFFDF8;--display:Georgia,serif;--h1:34px;--h1w:400;--h1ls:-.01em;--upper:none;--r:14px;--br:12px;--chipr:999px;--navup:none;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 .editorial2{--bg:#FFFFFF;--surf:#FFFFFF;--ink:#111111;--ink2:#555555;--ink3:#888888;--accent:#111111;--accent2:#E0432B;--line:#111111;--chipbg:#FFFFFF;--chipink:#111111;--chipb:1px solid #111;--btnink:#FFFFFF;--display:"Arial Black",Arial,sans-serif;--h1:44px;--h1w:900;--h1ls:-.04em;--upper:uppercase;--r:0px;--br:0px;--chipr:0px;--navup:uppercase;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.tape2{--bg:#EDE4D0;--surf:#F8F2E3;--ink:#2B2117;--ink2:#6B5A45;--ink3:#8F7D66;--accent:#C14E1B;--accent2:#C14E1B;--line:#CDBEA5;--chipbg:#F8F2E3;--chipink:#4A3A28;--chipb:1px solid #CDBEA5;--btnink:#FFF8EA;--display:"Courier New",monospace;--h1:26px;--h1w:700;--h1ls:.12em;--upper:uppercase;--r:4px;--br:4px;--chipr:3px;--navup:uppercase;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.noir2{--bg:#EDEAE3;--surf:#F3F0E9;--ink:#0F0F0F;--ink2:#444444;--ink3:#6E6E6E;--accent:#0F0F0F;--accent2:#0F0F0F;--line:#111111;--chipbg:#EFECE5;--chipink:#111111;--chipb:1px solid #111;--btnink:#EEEEEE;--display:"Arial Narrow",Impact,"Helvetica Neue",Arial,sans-serif;--h1:46px;--h1w:900;--h1ls:-.02em;--upper:uppercase;--r:0px;--br:0px;--chipr:0px;--navup:uppercase;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.tape2{--bg:#2C2B28;--surf:#1E1D1A;--ink:#EDE9DF;--ink2:#A8A294;--ink3:#8E887A;--accent:#FF7A1A;--accent2:#FF7A1A;--line:#4A473F;--chipbg:#1E1D1A;--chipink:#CFC9BC;--chipb:1px solid #4A473F;--btnink:#1A1208;--display:"Courier New",monospace;--h1:26px;--h1w:700;--h1ls:.12em;--upper:uppercase;--r:4px;--br:4px;--chipr:3px;--navup:uppercase;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.noir2{--bg:#E9E0CE;--surf:#F0E8D7;--ink:#17120C;--ink2:#4A4032;--ink3:#7A6E5C;--accent:#17120C;--accent2:#17120C;--line:#111111;--chipbg:#EFECE5;--chipink:#111111;--chipb:1px solid #111;--btnink:#EEEEEE;--display:"Arial Narrow",Impact,"Helvetica Neue",Arial,sans-serif;--h1:46px;--h1w:900;--h1ls:-.02em;--upper:uppercase;--r:0px;--br:0px;--chipr:0px;--navup:uppercase;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 
 /* ---- shared screen furniture ---- */
 .frame{background:var(--bg);color:var(--ink);font-family:var(--body)}
@@ -54,7 +54,7 @@ section.style{margin:44px 0 4px}
 .still{display:none;height:120px;margin:2px 0 12px}
 .editorial2 .still{display:block;background:repeating-linear-gradient(135deg,#E9E6DF 0 14px,#F4F2EC 14px 28px);position:relative}
 .editorial2 .still span{position:absolute;bottom:8px;left:10px;font-size:10px;letter-spacing:.1em;font-weight:800;color:#777}
-.noir2 .still{display:block;background:repeating-linear-gradient(90deg,#1B1B1B 0 6px,#3A3A3A 6px 12px);display:flex;align-items:flex-end;padding:8px}
+.noir2 .still{display:block;background:repeating-linear-gradient(90deg,#241E16 0 6px,#40362A 6px 12px);display:flex;align-items:flex-end;padding:8px}
 .noir2 .still span{font-family:"Courier New",monospace;font-size:9.5px;color:#DDD;letter-spacing:.12em}
 .editorial2 .sum:first-letter{font-family:Georgia,serif;font-size:48px;float:left;line-height:.8;padding:5px 7px 0 0;font-weight:700}
 .noir2 .sum{font-family:Georgia,serif;text-align:justify}
@@ -66,7 +66,6 @@ section.style{margin:44px 0 4px}
 .noir2 .act.go{background:#0F0F0F;border-color:#0F0F0F;color:#fff}
 .tape2 .act{font-family:"Courier New",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
 .tape2 .wavebar i{background:var(--accent2)}
-.tape2:before{content:"";display:block;height:16px;background:linear-gradient(#6E4B2F,#4B3019);flex:none}
 .noir2{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,rgba(0,0,0,0) 1px 3px)}
 
 /* talk */
@@ -211,7 +210,7 @@ section.style{margin:44px 0 4px}
 <!-- TAPE DECK -->
 <section class="style">
   <div class="shead"><span class="num">02</span><h2>Tape Deck / Studio</h2></div>
-  <p class="blurb">Light 1970s hi-fi: cream faceplate, walnut strip, burnt orange, mono labels, timecode — the waveform is the hero.</p>
+  <p class="blurb">Brushed metal, orange VU, mono labels, timecode; the waveform is the hero.</p>
   <div class="grid">
     <div class="cell"><div class="cap">Notebook</div><div class="slot"><div class="frame tape2"><div class="pad">
       <div class="topline"><span>3 CALLS FILED · 23 STORIES</span><span class="dot">2</span></div>
@@ -273,7 +272,7 @@ section.style{margin:44px 0 4px}
 <!-- NOIR -->
 <section class="style">
   <div class="shead"><span class="num">03</span><h2>Noir / Documentary</h2></div>
-  <p class="blurb">Strictly black and white: newsprint, halftone still, condensed caps, timecode — no colour at all.</p>
+  <p class="blurb">Aged sepia print: warm monochrome, grain, halftone still, condensed caps — no red, no colour (Editorial keeps the red).</p>
   <div class="grid">
     <div class="cell"><div class="cap">Notebook</div><div class="slot"><div class="frame noir2"><div class="pad">
       <div class="topline"><span>REEL 01 · 3 CALLS · 23 STORIES</span><span class="dot">2</span></div>
