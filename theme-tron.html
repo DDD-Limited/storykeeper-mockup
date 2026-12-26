@@ -1,0 +1,127 @@
+<!doctype html><meta charset=utf-8><title>Mem — Tron / Grid, a second dark theme</title>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 22px 64px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:82ch;margin:0 0 4px}
+.swatches{display:flex;gap:10px;margin:14px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#4A443D}
+.sw{display:flex;align-items:center;gap:6px}
+.sw i{width:16px;height:16px;border-radius:3px;display:block;border:1px solid rgba(0,0,0,.15)}
+section.style{margin:40px 0 4px}
+.grid{display:flex;flex-wrap:wrap;gap:24px 20px}
+.cell{width:304px}
+.cap{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 6px}
+.slot{width:304px;height:658px;position:relative}
+.frame{width:390px;height:844px;transform:scale(.78);transform-origin:top left;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px rgba(40,28,16,.30);display:flex;flex-direction:column;position:relative}
+
+.tron{--bg:#05090E;--surf:#0A141C;--ink:#DFF6FF;--ink2:#8FB6C6;--ink3:#5C7E8E;--accent:#19C8E6;--accent2:#FF9E2C;--line:rgba(60,200,235,.28);--chipbg:rgba(25,200,230,.07);--chipink:#9FE6F5;--chipb:1px solid rgba(60,200,235,.38)}
+.tron.frame{background:#05090E;background-image:linear-gradient(rgba(0,200,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.055) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.tron.frame:before{content:"";position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:360px;height:260px;background:radial-gradient(ellipse at center,rgba(25,200,230,.30),rgba(25,200,230,0) 70%);pointer-events:none}
+.pad{padding:26px 22px 0;flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink3);font-family:"Courier New",monospace}
+.topline .dot{width:19px;height:19px;border-radius:50%;background:var(--accent2);color:#1A0E00;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 0 12px rgba(255,158,44,.65)}
+.h1{font-family:Verdana,Geneva,sans-serif;font-size:25px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;margin:12px 0 2px;text-shadow:0 0 18px rgba(25,200,230,.55)}
+.kick{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--ink3);margin-bottom:4px}
+.sect{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent2);margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;text-shadow:0 0 10px rgba(255,158,44,.30);font-family:"Courier New",monospace}
+.sect .more{font-size:10.5px;color:var(--ink3);font-weight:700;letter-spacing:.04em;text-transform:none;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.item{background:rgba(10,20,28,.86);border:1px solid var(--line);border-radius:2px;padding:12px 14px;margin-bottom:8px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.item .t{font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.item .m{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.rowflex{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wa{font-size:11px;font-weight:800;color:var(--ink3);text-decoration:underline;white-space:nowrap}
+.inv{font-size:11px;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:5px 10px;white-space:nowrap;box-shadow:0 0 10px rgba(25,200,230,.25)}
+.role{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink3);border-radius:2px;padding:2px 6px;margin-left:6px;vertical-align:2px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{font-size:12px;padding:5px 10px;border-radius:2px;background:var(--chipbg);color:var(--chipink);border:var(--chipb);font-family:"Courier New",monospace;letter-spacing:.02em}
+.search{background:rgba(10,20,28,.86);border:1px solid var(--line);border-radius:2px;padding:11px 12px;color:var(--ink3);font-size:13.5px;margin:12px 0 2px;font-family:"Courier New",monospace}
+.nav{margin-top:auto;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:13px 0 14px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--ink3);font-family:"Courier New",monospace}
+.nav .on{color:var(--accent);text-shadow:0 0 10px rgba(25,200,230,.65)}
+
+.story-kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent2);font-family:"Courier New",monospace}
+.story-title{font-family:Verdana,Geneva,sans-serif;font-size:23px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;line-height:1.2;margin:9px 0 5px;text-shadow:0 0 16px rgba(25,200,230,.40)}
+.story-place{font-size:12px;font-weight:700;color:var(--ink2);margin:2px 0 10px;font-family:"Courier New",monospace;letter-spacing:.06em}
+.sum{font-size:15px;line-height:1.55;margin:6px 0 14px;color:var(--ink)}
+.play{float:right;width:42px;height:42px;border-radius:50%;background:rgba(25,200,230,.06);color:var(--accent);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;box-shadow:0 0 16px rgba(25,200,230,.55)}
+.acts{display:flex;gap:6px;margin-top:auto;margin-bottom:8px}
+.act{flex:1;text-align:center;border-radius:2px;padding:11px 3px;font-size:11.5px;font-weight:800;border:1px solid rgba(60,200,235,.4);color:#BFF2FF;text-transform:uppercase;letter-spacing:.06em;font-family:"Courier New",monospace;background:rgba(25,200,230,.04)}
+.act.go{background:var(--accent);border-color:var(--accent);color:#03131A;box-shadow:0 0 16px rgba(25,200,230,.45)}
+
+.talkline{font-family:Verdana,Geneva,sans-serif;font-size:21px;font-weight:700;letter-spacing:.01em;line-height:1.35;margin:40px 0 0;text-shadow:0 0 14px rgba(25,200,230,.25)}
+.wave{display:flex;gap:3px;align-items:center;height:70px;margin:26px 0 10px}
+.wave i{flex:1;background:var(--accent);border-radius:1px;box-shadow:0 0 8px rgba(25,200,230,.55);opacity:.95}
+.wave i:nth-child(4n){background:var(--accent2);box-shadow:0 0 8px rgba(255,158,44,.55)}
+.status{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--ink3);font-family:"Courier New",monospace}
+.endbtn{border:1px solid rgba(60,200,235,.45);border-radius:2px;text-align:center;padding:13px;font-weight:800;font-size:13px;color:var(--ink2);margin-top:auto;margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em;font-family:"Courier New",monospace;background:rgba(25,200,230,.03)}
+</style>
+<div class="wrap">
+<h1>Tron / Grid — a second dark theme</h1>
+<p class="lede">Same five screens as the finalists board: near-black blue, a faint grid, cyan light and one orange signal. Angular cards, glow on the things you touch, mono labels — a self-illuminated identity for the evening call.</p>
+<div class="swatches">
+  <span class="sw"><i style="background:#05090E"></i>Ground #05090E</span>
+  <span class="sw"><i style="background:#0A141C"></i>Panel #0A141C</span>
+  <span class="sw"><i style="background:#19C8E6"></i>Light #19C8E6</span>
+  <span class="sw"><i style="background:#FF9E2C"></i>Signal #FF9E2C</span>
+  <span class="sw"><i style="background:#DFF6FF"></i>Ink #DFF6FF</span>
+</div>
+
+<section class="style">
+  <div class="grid">
+    <div class="cell"><div class="cap">Notebook</div><div class="slot"><div class="frame tron"><div class="pad">
+      <div class="topline"><span>3 CALLS FILED · 23 STORIES</span><span class="dot">2</span></div>
+      <div class="h1">Notebook</div>
+      <div class="sect">The queue <span class="more">Talk now</span></div>
+      <div class="item"><div class="t">You said you'd tell me about the dorm at HKIS</div><div class="m">Told last call · 2 min</div></div>
+      <div class="item"><div class="t">A photo from 2002 is waiting for its story</div><div class="m">Add it to a story</div></div>
+      <div class="sect">To finish</div>
+      <div class="item"><div class="t">A Four-Hour Dinner at Noi</div><div class="m">6 min in · 2 left</div></div>
+      <div class="item"><div class="t">Add a photo</div></div>
+      <div class="sect">Shared with you <span class="more">2 ›</span></div>
+      <div class="nav"><span class="on">Notebook</span><span>Archive</span><span>Talk</span><span>Settings</span></div>
+    </div></div></div></div>
+
+    <div class="cell"><div class="cap">Story card</div><div class="slot"><div class="frame tron"><div class="pad">
+      <div class="story-kind">2002 · STORY · 1:53</div><div class="play">▶</div>
+      <div class="story-title">Chased Around the Table</div>
+      <div class="story-place">RED HILL, HONG KONG</div>
+      <div class="chips"><span class="chip">school</span><span class="chip">Dad</span><span class="chip">Mom</span><span class="chip">Sister</span></div>
+      <p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
+      <div class="acts"><div class="act go">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div>
+    </div></div></div></div>
+
+    <div class="cell"><div class="cap">Shared — inbox</div><div class="slot"><div class="frame tron"><div class="pad">
+      <div class="topline"><span>SETTINGS</span></div>
+      <div class="h1">Shared</div>
+      <div class="chips"><span class="chip">All</span><span class="chip">Sue Wu</span><span class="chip">Dad</span></div>
+      <div class="sect">WITH YOU · 2 <span class="more">Select</span></div>
+      <div class="item"><div class="rowflex"><div><div class="t">Chased Around the Table</div><div class="m">From David Wu · 2 Jan</div></div><span class="wa">Read ›</span></div></div>
+      <div class="sect">BY YOU</div>
+      <div class="item"><div class="rowflex"><div><div class="t">Dropped a Deuce Behind the Couch</div><div class="m">Shared with Sue Wu, Dad</div></div><span class="wa">Withdraw recording</span></div></div>
+      <div class="nav"><span class="on">Notebook</span><span>Archive</span><span>Talk</span><span>Settings</span></div>
+    </div></div></div></div>
+
+    <div class="cell"><div class="cap">Contacts</div><div class="slot"><div class="frame tron"><div class="pad">
+      <div class="topline"><span>+ ADD CONTACT</span></div>
+      <div class="h1">Contacts</div>
+      <div class="search">Search names, handles</div>
+      <div class="sect">Contacts</div>
+      <div class="item"><div class="t">Desy</div><div class="m">desy@example.com · sharing ✓</div></div>
+      <div class="item"><div class="t">Sue Wu</div><div class="m">Mum</div></div>
+      <div class="item"><div class="t">Dad<span class="role">role</span></div><div class="m">Gon-soe Choe</div></div>
+      <div class="sect">People from your stories</div>
+      <div class="item"><div class="rowflex"><div class="t">Sheryl</div><span class="inv">Invite</span></div></div>
+      <div class="item"><div class="rowflex"><div class="t">Iki</div><span class="inv">Invite</span></div></div>
+      <div class="nav"><span class="on">Notebook</span><span>Archive</span><span>Talk</span><span>Settings</span></div>
+    </div></div></div></div>
+
+    <div class="cell"><div class="cap">Talk</div><div class="slot"><div class="frame tron"><div class="pad">
+      <div class="topline"><span>TALK</span><span>● ON CALL</span></div>
+      <div class="talkline">So — you were at school, and your father came home in a terrible mood.</div>
+      <div class="wave"><i style="height:22%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:94%"></i><i style="height:60%"></i><i style="height:82%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:28%"></i><i style="height:54%"></i><i style="height:72%"></i><i style="height:36%"></i><i style="height:20%"></i><i style="height:44%"></i></div>
+      <div class="status">LISTENING…</div>
+      <div class="endbtn">End session</div>
+    </div></div></div></div>
+  </div>
+</section>
+
+</div>
