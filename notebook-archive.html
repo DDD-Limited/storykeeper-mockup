@@ -1,0 +1,203 @@
+<!doctype html><meta charset=utf-8><title>Mem — Notebook and Archive, sleek and quiet</title>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:40px 22px 64px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:80ch;margin:0 0 6px}
+.notes{font-size:13.5px;line-height:1.6;color:#4A443D;max-width:84ch;margin:8px 0 0}
+.notes b{color:#1A1714}
+section.style{margin:40px 0 6px}
+.shead{display:flex;align-items:baseline;gap:12px}
+.shead .num{font-size:12px;letter-spacing:.14em;font-weight:800;color:#A8641F}
+.shead h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:0}
+.blurb{font-size:14px;line-height:1.55;color:#4A443D;margin:6px 0 14px;max-width:90ch}
+.grid{display:flex;gap:26px;flex-wrap:wrap}
+.cell{width:390px}
+.cap{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 6px}
+
+.frame{width:390px;height:844px;border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(40,28,16,.24);display:flex;flex-direction:column;position:relative}
+.bone{--bg:#F6F1E7;--surf:#FFFDF8;--ink:#1A1714;--ink2:#4A443D;--ink3:#8A8377;--deep:#2F4A3F;--deepsoft:#E2EBE4;--brass:#A8641F;--line:#E4DCCE;--sand:#EFE8DA;--display:Georgia,serif}
+.ed{--bg:#FFFFFF;--surf:#FFFFFF;--ink:#111111;--ink2:#555555;--ink3:#888888;--deep:#111111;--deepsoft:#F0EEE9;--brass:#E0432B;--line:#111111;--sand:#F3F1EC;--display:"Arial Black",Arial,sans-serif}
+.frame{background:var(--bg);color:var(--ink)}
+.pad{padding:26px 22px 0;flex:1;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.kick{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--deep)}
+.ed .kick{color:#111;font-family:"Courier New",monospace}
+.icons{display:flex;gap:8px;align-items:center}
+.icon{width:38px;height:38px;border-radius:50%;background:var(--deepsoft);display:flex;align-items:center;justify-content:center;position:relative;font-size:15px;color:var(--deep)}
+.ed .icon{border-radius:0;border:1px solid #111;background:#fff}
+.badge{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;border-radius:9px;background:var(--brass);color:#FFF8EC;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.dot{position:absolute;top:3px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--brass)}
+.h1{font-family:var(--display);font-size:34px;font-weight:400;line-height:1.05;margin:12px 0 14px;letter-spacing:-.01em}
+.ed .h1{font-size:38px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;margin-top:16px}
+
+/* hero card */
+.hero{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px}
+.ed .hero{border-width:2px;border-radius:0}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--brass);display:flex;justify-content:space-between}
+.q{font-family:var(--display);font-size:22px;line-height:1.28;margin:10px 0 8px;font-weight:400}
+.ed .q{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.meta{font-size:12px;color:var(--ink3);font-weight:700}
+.cta{margin-top:14px;display:flex;gap:8px;align-items:center}
+.btn{flex:1;background:var(--deep);color:#FFFDF8;border-radius:12px;padding:13px;text-align:center;font-weight:800;font-size:15px}
+.ed .btn{border-radius:0;background:#111}
+.btn2{font-size:13.5px;font-weight:800;color:var(--deep);padding:13px 10px;white-space:nowrap}
+.ed .btn2{color:#111}
+
+/* sections */
+.sect{margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sect .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink3)}
+.sect .more{font-size:12px;font-weight:800;color:var(--deep);text-decoration:none}
+.list .row{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:13px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ed .list .row{border-radius:0;border-color:#111}
+.row .rt{font-family:var(--display);font-size:18px;line-height:1.2;font-weight:400}
+.ed .row .rt{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.row .rq{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.chev{font-size:18px;color:var(--ink3)}
+.photoRow{display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.ed .photoRow{border-radius:0;border-color:#111}
+.thumb{width:58px;height:58px;border-radius:6px;flex:none;background:repeating-linear-gradient(135deg,#E7DFCF 0 9px,#EFE8DA 9px 18px)}
+.ed .thumb{border-radius:0;background:repeating-linear-gradient(135deg,#E9E6DF 0 9px,#F4F2EC 9px 18px)}
+.photoRow .rt{font-family:var(--display);font-size:17px}
+.ed .photoRow .rt{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:800}
+.photoRow .rq{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.lo{margin-top:16px;padding:13px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.lo b{color:var(--deep)}
+
+/* archive */
+.search{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:12px 16px;color:var(--ink3);font-size:14px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
+.ed .search{border-radius:0;border-color:#111}
+.cards{display:flex;gap:10px;overflow:hidden;margin:0 -22px;padding:0 22px 2px}
+.card{width:158px;flex:none}
+.card .img{width:158px;height:104px;border-radius:8px;background:repeating-linear-gradient(135deg,#E7DFCF 0 10px,#EFE8DA 10px 20px);margin-bottom:8px}
+.ed .card .img{border-radius:0;background:repeating-linear-gradient(135deg,#E5E2DB 0 10px,#F3F1EC 10px 20px)}
+.card .ct{font-family:var(--display);font-size:16px;line-height:1.2}
+.ed .card .ct{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.card .cm{font-size:11.5px;color:var(--ink3);font-weight:700;margin-top:3px}
+.years{display:flex;gap:6px;overflow:hidden;margin:0 -22px;padding:0 22px}
+.y{padding:8px 12px;border-radius:999px;background:var(--sand);font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.ed .y{border-radius:0;border:1px solid #111;background:#fff}
+.y.on{background:var(--deep);color:#FFFDF8}
+.ed .y.on{background:#111;color:#fff}
+.people{display:flex;gap:14px;overflow:hidden;margin:0 -22px;padding:0 22px}
+.person{width:64px;flex:none;text-align:center}
+.av{width:52px;height:52px;border-radius:50%;background:var(--deepsoft);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin:0 auto 5px}
+.ed .av{border-radius:0;border:1px solid #111;background:#fff}
+.person .pn{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.25}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border-radius:8px;padding:14px 14px 12px;background:var(--sand)}
+.ed .tile{border-radius:0;border:1px solid #111;background:#fff}
+.tile .tn{font-family:var(--display);font-size:18px}
+.ed .tile .tn{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.tile .tc{font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:4px}
+.tile.a{background:#E2EBE4}.tile.b{background:#EFE8DA}.tile.c{background:#F6E9D8}.tile.d{background:#E6ECEF}
+.ed .tile.a,.ed .tile.b,.ed .tile.c,.ed .tile.d{background:#fff}
+
+/* year view */
+.story{display:flex;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
+.ed .story{border-radius:0;border-color:#111;border-width:1px}
+.story .simg{width:92px;height:76px;border-radius:6px;flex:none;background:repeating-linear-gradient(135deg,#E7DFCF 0 10px,#EFE8DA 10px 20px)}
+.ed .story .simg{border-radius:0;background:repeating-linear-gradient(135deg,#E5E2DB 0 10px,#F3F1EC 10px 20px)}
+.story .st{font-family:var(--display);font-size:19px;line-height:1.18}
+.ed .story .st{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.story .sm{font-size:11.5px;color:var(--ink3);font-weight:700;margin:4px 0 6px}
+.story .ss{font-size:13px;line-height:1.45;color:var(--ink2)}
+
+.nav{margin-top:auto;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:13px 0 14px;font-size:10.5px;letter-spacing:.06em;font-weight:800;color:var(--ink3)}
+.ed .nav{border-color:#111;letter-spacing:.08em}
+.nav .on{color:var(--deep)}
+.ed .nav .on{color:#111}
+</style>
+<div class="wrap">
+<h1>Notebook and Archive — quieter, fewer labels, more to look at</h1>
+<p class="lede">Same jobs as today, stripped to what a person needs: the Notebook is one door into the next call with a short list behind it; the Archive is a place to browse rather than a menu of filters.</p>
+<p class="notes"><b>Notebook:</b> the next call becomes one card with Mem's question set large and one button — <b>Talk now</b>. The 16-row list collapses to "Up next" (three rows, title + the question, no kind labels, no "fills:"). The waiting photo is a card you can see. "Left open" is a single line, not a card. <b>Archive:</b> search at the top, then things you can flick through — recent story cards with pictures, years as pills, people as faces, parts of life as tiles — instead of three text doors. A year opens straight onto story cards with photos.</p>
+
+<section class="style">
+  <div class="shead"><span class="num">01</span><h2>Bone paper</h2></div>
+  <p class="blurb">The default. Fewer rules, bigger question type, softer cards.</p>
+  <div class="grid">
+    <div class="cell"><div class="cap">Notebook</div>
+      <div class="frame bone"><div class="pad">
+        <div class="top"><span class="kick">39 sessions filed</span><div class="icons"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="dot"></span></span><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="badge">2</span></span></div></div>
+        <div class="h1">Notebook</div>
+        <div class="hero">
+          <div class="eyebrow"><span>Next call</span><span>2 min</span></div>
+          <div class="q">You said you'd tell me about the dorm at HKIS.</div>
+          <div class="meta">A story to finish · school</div>
+          <div class="cta"><div class="btn">Talk now</div><div class="btn2">All 7 ›</div></div>
+        </div>
+        <div class="sect"><span class="t">Up next</span><span class="more">7 on the plan ›</span></div>
+        <div class="list">
+          <div class="row"><div><div class="rt">A Four-Hour Dinner at Noi</div><div class="rq">What did the waiter say when you asked for the bill?</div></div><span class="chev">›</span></div>
+          <div class="row"><div><div class="rt">Chased Around the Table</div><div class="rq">What did your father say afterwards?</div></div><span class="chev">›</span></div>
+        </div>
+        <div class="photoRow"><div class="thumb"></div><div><div class="rt">Jay's wedding</div><div class="rq">A photograph without its story · Tell Mem</div></div></div>
+        <div class="lo"><span><b>3 things</b> left open</span><span class="chev">›</span></div>
+        <div class="nav"><span>Talk</span><span class="on">Notebook</span><span>Archive</span><span>Settings</span></div>
+      </div></div></div>
+
+    <div class="cell"><div class="cap">Archive</div>
+      <div class="frame bone"><div class="pad">
+        <div class="top"><span class="kick">23 stories · 32 people</span></div>
+        <div class="h1">Archive</div>
+        <div class="search"><span>Search the archive</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="sect" style="margin-top:4px"><span class="t">Recently told</span><span class="more">All 23 ›</span></div>
+        <div class="cards">
+          <div class="card"><div class="img"></div><div class="ct">Chased Around the Table</div><div class="cm">2002 · Red Hill</div></div>
+          <div class="card"><div class="img"></div><div class="ct">A Four-Hour Dinner at Noi</div><div class="cm">2019 · Hong Kong</div></div>
+        </div>
+        <div class="sect"><span class="t">By year</span></div>
+        <div class="years"><span class="y on">2026</span><span class="y">2012</span><span class="y">2002</span><span class="y">1990</span><span class="y">1987</span></div>
+        <div class="sect"><span class="t">By person</span></div>
+        <div class="people">
+          <div class="person"><div class="av">D</div><div class="pn">Desy</div></div>
+          <div class="person"><div class="av">S</div><div class="pn">Sue Wu</div></div>
+          <div class="person"><div class="av">G</div><div class="pn">Gon-soe</div></div>
+          <div class="person"><div class="av">I</div><div class="pn">Iki</div></div>
+          <div class="person"><div class="av">+</div><div class="pn">32</div></div>
+        </div>
+        <div class="sect"><span class="t">By part of life</span></div>
+        <div class="tiles">
+          <div class="tile a"><div class="tn">School</div><div class="tc">8 stories</div></div>
+          <div class="tile b"><div class="tn">Your parents</div><div class="tc">4 stories</div></div>
+          <div class="tile c"><div class="tn">Friends</div><div class="tc">3 stories</div></div>
+          <div class="tile d"><div class="tn">Work</div><div class="tc">1 story</div></div>
+        </div>
+        <div class="nav"><span>Talk</span><span>Notebook</span><span class="on">Archive</span><span>Settings</span></div>
+      </div></div></div>
+
+    <div class="cell"><div class="cap">Archive — a year opens on cards</div>
+      <div class="frame bone"><div class="pad">
+        <div class="top"><span class="kick">‹ Archive</span><span class="kick">2002</span></div>
+        <div class="h1">2002</div>
+        <div class="sect" style="margin-top:0"><span class="t">4 stories</span><span class="more">Play all ›</span></div>
+        <div class="story"><div class="simg"></div><div><div class="st">Chased Around the Table</div><div class="sm">Red Hill, Hong Kong · 1:53</div><div class="ss">A father in a terrible mood, a rolling pin, and a chase round the dining table.</div></div></div>
+        <div class="story"><div class="simg"></div><div><div class="st">The Dorm at HKIS</div><div class="sm">Tai Tam, Hong Kong · 2:10</div><div class="ss">The first night in a room with three strangers.</div></div></div>
+        <div class="story"><div class="simg"></div><div><div class="st">The Ear Defect</div><div class="sm">Hong Kong · 1:32</div><div class="ss">What the teacher said in front of the class.</div></div></div>
+        <div class="nav"><span>Talk</span><span>Notebook</span><span class="on">Archive</span><span>Settings</span></div>
+      </div></div></div>
+
+    <div class="cell"><div class="cap">Notebook — Editorial</div>
+      <div class="frame ed"><div class="pad">
+        <div class="top"><span class="kick">39 SESSIONS FILED</span><div class="icons"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="badge">2</span></span></div></div>
+        <div class="h1">Notebook</div>
+        <div class="hero">
+          <div class="eyebrow"><span>Next call</span><span>2 min</span></div>
+          <div class="q">You said you'd tell me about the dorm at HKIS.</div>
+          <div class="meta">A story to finish · school</div>
+          <div class="cta"><div class="btn">Talk now</div><div class="btn2">All 7 ›</div></div>
+        </div>
+        <div class="sect"><span class="t">Up next</span><span class="more">7 on the plan ›</span></div>
+        <div class="list">
+          <div class="row"><div><div class="rt">A Four-Hour Dinner at Noi</div><div class="rq">What did the waiter say when you asked for the bill?</div></div><span class="chev">›</span></div>
+          <div class="row"><div><div class="rt">Chased Around the Table</div><div class="rq">What did your father say afterwards?</div></div><span class="chev">›</span></div>
+        </div>
+        <div class="photoRow"><div class="thumb"></div><div><div class="rt">Jay's wedding</div><div class="rq">A photograph without its story · Tell Mem</div></div></div>
+        <div class="lo"><span><b>3 things</b> left open</span><span class="chev">›</span></div>
+        <div class="nav"><span>Talk</span><span class="on">Notebook</span><span>Archive</span><span>Settings</span></div>
+      </div></div></div>
+  </div>
+</section>
+</div>
