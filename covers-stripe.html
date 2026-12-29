@@ -1,0 +1,88 @@
+<!doctype html><meta charset=utf-8><title>Mem — no placeholder: a stripe and Upload photo</title>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#DCD1BE;color:#1A1714;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:40px 22px 56px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:15px;line-height:1.6;color:#4A443D;max-width:82ch;margin:0 0 4px}
+.grid{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
+.cell{width:390px}
+.cap{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7c6a50;font-weight:800;margin:0 0 6px}
+.frame{width:390px;height:844px;border-radius:26px;background:#F6F1E7;color:#1A1714;overflow:hidden;box-shadow:0 12px 32px rgba(40,28,16,.24);display:flex;flex-direction:column}
+.pad{padding:26px 22px 0;flex:1;display:flex;flex-direction:column;min-height:0}
+.kick{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#2F4A3F}
+.h1{font-family:Georgia,serif;font-size:34px;margin:12px 0 8px}
+.sect{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sect .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#8A8377}
+.sect .more{font-size:12px;font-weight:800;color:#2F4A3F}
+.cards{display:flex;gap:10px;overflow:hidden;margin:0 -22px;padding:0 22px}
+.card{width:158px;flex:none}
+.card .photo{width:158px;height:104px;border-radius:8px;background:repeating-linear-gradient(135deg,#E7DFCF 0 10px,#EFE8DA 10px 20px);margin-bottom:8px}
+.card .stripe{width:158px;height:10px;border-radius:5px;background:#E2EBE4;border:1px solid #D3DCCF;margin-bottom:9px}
+.card .ct{font-family:Georgia,serif;font-size:16px;line-height:1.2}
+.card .cm{font-size:11.5px;color:#8A8377;font-weight:700;margin-top:3px}
+.card .up{font-size:11.5px;font-weight:800;color:#A8641F;margin-top:6px}
+.list .story{display:flex;gap:12px;background:#FFFDF8;border:1px solid #E4DCCE;border-radius:8px;padding:12px;margin-bottom:10px;position:relative;overflow:hidden}
+.story .bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:#2F4A3F;opacity:.85}
+.story .body{padding-left:8px}
+.story .st{font-family:Georgia,serif;font-size:19px;line-height:1.18}
+.story .sm{font-size:11.5px;color:#8A8377;font-weight:700;margin:4px 0 6px}
+.story .ss{font-size:13px;line-height:1.45;color:#4A443D}
+.story .up{font-size:11.5px;font-weight:800;color:#A8641F;margin-top:8px}
+.story .simg{width:92px;height:76px;border-radius:6px;flex:none;background:repeating-linear-gradient(135deg,#E7DFCF 0 10px,#EFE8DA 10px 20px)}
+.story .simg.none{display:none}
+.unit .meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#A8641F}
+.unit .title{font-family:Georgia,serif;font-size:30px;line-height:1.12;margin:8px 0 4px}
+.unit .place{font-size:13px;font-weight:700;color:#4A443D;margin:2px 0 12px}
+.unit .photostrip{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:1px dashed #D3DCCF;border-radius:8px;padding:12px;margin:0 0 14px}
+.unit .photostrip .band{width:44px;height:44px;border-radius:6px;background:#E2EBE4;flex:none}
+.unit .photostrip .txt{font-size:13px;font-weight:700;color:#4A443D}
+.unit .photostrip .txt b{color:#A8641F}
+.unit .sum{font-size:15.5px;line-height:1.55;margin:0 0 14px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-bottom:10px}
+.act{flex:1;text-align:center;border-radius:12px;padding:9px 4px;font-size:11.5px;font-weight:800;color:#2F4A3F;background:#FFFDF8;border:1px solid #E4DCCE}
+.act.go{background:#2F4A3F;color:#FFFDF8;border-color:#2F4A3F}
+</style>
+<div class="wrap">
+<h1>No placeholder — a stripe, and "Upload photo"</h1>
+<p class="lede">For a story with no photograph the card is typographic: a slim stripe where the cover would be (never a big empty block), and an Upload photo action so the photograph is invited rather than pretended. Stories with a photograph keep the photograph.</p>
+<div class="grid">
+  <div class="cell"><div class="cap">Archive — Recently told</div>
+    <div class="frame"><div class="pad">
+      <div class="kick">23 stories · 32 people</div>
+      <div class="h1">Archive</div>
+      <div class="sect"><span class="t">Recently told</span><span class="more">All 23 ›</span></div>
+      <div class="cards">
+        <div class="card"><div class="photo"></div><div class="ct">Chased Around the Table</div><div class="cm">2000 · Red Hill</div></div>
+        <div class="card"><div class="stripe"></div><div class="ct">A Drunken Call to Sheryl</div><div class="cm">2026 · 1:28</div><div class="up">Upload photo</div></div>
+        <div class="card"><div class="stripe"></div><div class="ct">A Four-Hour Dinner at Noi</div><div class="cm">19 Sep 2019</div><div class="up">Upload photo</div></div>
+      </div>
+      <div class="sect"><span class="t">By year</span></div>
+      <div style="display:flex;gap:6px"><span style="padding:8px 12px;border-radius:999px;background:#2F4A3F;color:#FFFDF8;font-size:13px;font-weight:800">2026</span><span style="padding:8px 12px;border-radius:999px;background:#EFE8DA;color:#4A443D;font-size:13px;font-weight:800">2019</span><span style="padding:8px 12px;border-radius:999px;background:#EFE8DA;color:#4A443D;font-size:13px;font-weight:800">2002</span><span style="padding:8px 12px;border-radius:999px;background:#EFE8DA;color:#4A443D;font-size:13px;font-weight:800">1990</span></div>
+    </div></div></div>
+
+  <div class="cell"><div class="cap">Archive — a year, cards without photos</div>
+    <div class="frame"><div class="pad">
+      <div class="kick">‹ Archive</div>
+      <div class="h1">2002</div>
+      <div class="sect" style="margin-top:0"><span class="t">4 stories</span></div>
+      <div class="list">
+        <div class="story"><div class="bar"></div><div class="body"><div class="st">The Dorm at HKIS</div><div class="sm">Tai Tam, Hong Kong · 2:10</div><div class="ss">The first night in a room with three strangers.</div><div class="up">Upload photo</div></div></div>
+        <div class="story"><div class="bar"></div><div class="body"><div class="st">The Ear Defect</div><div class="sm">Hong Kong · 1:32</div><div class="ss">What the teacher said in front of the class.</div><div class="up">Upload photo</div></div></div>
+        <div class="story"><div class="simg"></div><div><div class="st">Chased Around the Table</div><div class="sm">Red Hill, Hong Kong · 1:56</div><div class="ss">A father in a terrible mood, a rolling pin, and a chase round the dining table.</div></div></div>
+      </div>
+    </div></div></div>
+
+  <div class="cell"><div class="cap">Story page — no photo yet</div>
+    <div class="frame"><div class="pad">
+      <div class="unit">
+        <div class="meta">2002 · Story · 1:56 in the call</div>
+        <div class="title">Chased Around the Table</div>
+        <div class="place">Red Hill, Hong Kong</div>
+        <div class="photostrip"><div class="band"></div><div class="txt">A photograph of that day? <b>Upload photo</b></div></div>
+        <p class="sum">A Saturday in eighth grade, a father in a terrible mood, and a rolling pin. He chased his son round the dining table until his mother and sister came out of the kitchen, laughing, to calm him down.</p>
+        <div class="acts"><div class="act go">Talk Now</div><div class="act">Queue</div><div class="act">More</div><div class="act">Sources</div></div>
+      </div>
+    </div></div></div>
+</div>
+</div>
